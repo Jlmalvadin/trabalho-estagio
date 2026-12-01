@@ -13,13 +13,15 @@ interface MapComponentProps {
   points: TouristPoint[];
   scope?: RegionScope;
   selectedPoint?: string | null;
+  selectionRequest?: number; // muda a cada clique na lista, mesmo no mesmo card
   onMarkerClick?: (pointId: string) => void;
 }
 
-export default function MapComponent({ points, scope = 'teresina', selectedPoint, onMarkerClick }: MapComponentProps) {
+export default function MapComponent({ points, scope = 'teresina', selectedPoint, selectionRequest = 0, onMarkerClick }: MapComponentProps) {
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.MarkerClusterGroup | null>(null);
   const markerMapRef = useRef<Map<string, L.Marker>>(new Map());
+  const selectedPointRef = useRef(selectedPoint);
   const [mapLoaded, setMapLoaded] = useState(false);
 
   // Inicializar mapa
@@ -76,6 +78,11 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
     };
   }, []);
 
+  // Guarda a seleção atual sem reexecutar o efeito do popup
+  useEffect(() => {
+    selectedPointRef.current = selectedPoint;
+  }, [selectedPoint]);
+
   // Atualizar marcadores quando os pontos mudarem
   useEffect(() => {
     if (!mapRef.current || !markersRef.current || !mapLoaded) return;
@@ -123,17 +130,19 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
     return () => clearTimeout(timer);
   }, [points, mapLoaded, onMarkerClick]);
 
-  // Centralizar no ponto selecionado
+  // Centralizar no ponto escolhido na lista e abrir o popup
   useEffect(() => {
-    if (!mapRef.current || !selectedPoint) return;
+    const map = mapRef.current;
+    const cluster = markersRef.current;
+    if (!map || !cluster || !selectionRequest || !selectedPointRef.current) return;
 
-    const marker = markerMapRef.current.get(selectedPoint);
-    if (marker) {
-      const latLng = marker.getLatLng();
-      mapRef.current.setView(latLng, 16, { animate: true });
-      marker.openPopup();
-    }
-  }, [selectedPoint]);
+    const marker = markerMapRef.current.get(selectedPointRef.current);
+    if (!marker) return;
+
+    map.setView(marker.getLatLng(), 16, { animate: false });
+    // Espera o marcador sair do agrupamento antes de abrir o popup
+    cluster.zoomToShowLayer(marker, () => marker.openPopup());
+  }, [selectionRequest]);
 
   return (
     <div className="relative w-full h-full">

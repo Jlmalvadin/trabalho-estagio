@@ -23,6 +23,7 @@ export default function MapaPage() {
   const [points, setPoints] = useState<TouristPoint[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedPoint, setSelectedPoint] = useState<string | null>(null);
+  const [selectionRequest, setSelectionRequest] = useState(0);
   const [scope, setScope] = useState<RegionScope>('teresina');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -43,6 +44,11 @@ export default function MapaPage() {
     () => filterPoints(scopedPoints, searchQuery, selectedCategory),
     [scopedPoints, searchQuery, selectedCategory]
   );
+
+  const handlePointSelect = (pointId: string) => {
+    setSelectedPoint(pointId);
+    setSelectionRequest(request => request + 1);
+  };
 
   const handleScopeChange = (newScope: RegionScope) => {
     setScope(newScope);
@@ -97,7 +103,7 @@ export default function MapaPage() {
           selectedCategory={selectedCategory}
           onCategoryChange={setSelectedCategory}
           selectedPoint={selectedPoint}
-          onPointSelect={setSelectedPoint}
+          onPointSelect={handlePointSelect}
           scope={scope}
           onScopeChange={handleScopeChange}
         />
@@ -109,6 +115,7 @@ export default function MapaPage() {
           points={filteredPoints}
           scope={scope}
           selectedPoint={selectedPoint}
+          selectionRequest={selectionRequest}
           onMarkerClick={setSelectedPoint}
         />
       </div>
