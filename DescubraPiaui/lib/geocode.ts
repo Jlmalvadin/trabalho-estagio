@@ -46,7 +46,7 @@ async function geocodeByAddress(address: string, city: string): Promise<Geocodin
     const data = await response.json();
     
     // Filtrar resultados que realmente são da cidade (ou ao menos do Piauí)
-    const filtered = data.filter((item: any) =>
+    const filtered = data.filter((item: { display_name?: string }) =>
       (item.display_name?.includes(city) || item.display_name?.includes('Piauí'))
     );
     

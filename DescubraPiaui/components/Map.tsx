@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
@@ -23,12 +23,9 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
   const markersRef = useRef<L.MarkerClusterGroup | null>(null);
   const markerMapRef = useRef<Map<string, L.Marker>>(new Map());
   const selectedPointRef = useRef(selectedPoint);
-  const [mapLoaded, setMapLoaded] = useState(false);
 
   // Inicializar mapa
   useEffect(() => {
-    if (typeof window === 'undefined' || mapLoaded) return;
-
     const map = L.map('map', {
       center: [TERESINA_CENTER.lat, TERESINA_CENTER.lng],
       zoom: DEFAULT_ZOOM,
@@ -69,13 +66,11 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
 
     mapRef.current = map;
     markersRef.current = markerClusterGroup;
-    setMapLoaded(true);
 
     return () => {
       map.remove();
       mapRef.current = null;
       markersRef.current = null;
-      setMapLoaded(false);
     };
   }, []);
 
@@ -84,9 +79,9 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
     selectedPointRef.current = selectedPoint;
   }, [selectedPoint]);
 
-  // Atualizar marcadores quando os pontos mudarem
+  // Atualizar marcadores quando os pontos mudarem (roda depois da inicialização acima)
   useEffect(() => {
-    if (!mapRef.current || !markersRef.current || !mapLoaded) return;
+    if (!mapRef.current || !markersRef.current) return;
 
     // Limpar marcadores existentes
     markersRef.current.clearLayers();
@@ -129,7 +124,7 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
       }
     }, 100);
     return () => clearTimeout(timer);
-  }, [points, mapLoaded, onMarkerClick]);
+  }, [points, onMarkerClick]);
 
   // Centralizar no ponto escolhido na lista e abrir o popup
   useEffect(() => {
@@ -194,15 +189,6 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
         )}
       </div>
 
-      {/* Loading indicator when no points */}
-      {!mapLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white/90 z-[2000] rounded-lg">
-          <div className="text-center">
-            <div className="text-4xl mb-2 animate-bounce">🌍</div> {/* Ícone mais neutro */}
-            <p className="text-gray-600 font-medium">Carregando mapa...</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

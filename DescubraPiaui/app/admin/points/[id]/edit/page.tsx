@@ -68,8 +68,8 @@ export default function EditPointPage() {
           longitude: point.longitude ?? '', // Garante string vazia se undefined/null
           cep: point.cep ?? '', // Garante string vazia se undefined/null
         });
-      } catch (err: any) {
-        setError('Erro ao carregar ponto: ' + (err.message || ''));
+      } catch (err) {
+        setError('Erro ao carregar ponto: ' + (err instanceof Error ? err.message : ''));
       } finally {
         setLoading(false);
       }
@@ -118,8 +118,8 @@ export default function EditPointPage() {
       setTimeout(() => {
         router.push('/admin/points');
       }, 1500);
-    } catch (err: any) {
-      setError('Erro ao atualizar ponto: ' + (err.message || ''));
+    } catch (err) {
+      setError('Erro ao atualizar ponto: ' + (err instanceof Error ? err.message : ''));
     }
   };
 

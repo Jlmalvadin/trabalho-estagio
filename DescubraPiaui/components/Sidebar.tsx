@@ -206,6 +206,8 @@ export default function Sidebar({
                 >
                   <div className="flex items-start gap-3">
                     {imageUrl && (
+                      // Miniatura externa (Google Drive), sem otimização do next/image
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img src={imageUrl} alt={point.title} className="w-16 h-16 object-cover rounded-lg flex-shrink-0 shadow-sm" />
                     )}
                     <div className="flex-1 min-w-0">

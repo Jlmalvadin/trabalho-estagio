@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Script CommonJS antigo, ainda não funcional (ver pendências)
+    "scripts/migrate-to-firestore.js",
   ]),
 ]);
 

@@ -28,12 +28,6 @@ export default function MapaPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
 
-  // Permite abrir direto no recorte do estado via /mapa?regiao=piaui
-  useEffect(() => {
-    const regiao = new URLSearchParams(window.location.search).get('regiao');
-    if (regiao === 'piaui') setScope('piaui');
-  }, []);
-
   const scopedPoints = useMemo(
     () => points.filter(point => isInScope(point, scope)),
     [points, scope]
@@ -69,6 +63,10 @@ export default function MapaPage() {
         
         const data = await response.json();
         setPoints(data);
+
+        // Permite abrir direto no recorte do estado via /mapa?regiao=piaui
+        const regiao = new URLSearchParams(window.location.search).get('regiao');
+        if (regiao === 'piaui') setScope('piaui');
       } catch (error) {
         console.error('Erro ao carregar pontos:', error);
       } finally {

@@ -22,7 +22,7 @@ export default async function AdminDashboardPage() {
           <h2 className="text-lg font-semibold text-gray-700 mb-2">Categorias Ativas</h2>
           <div className="text-2xl font-bold text-green-600">{stats.categories.filter(cat => cat.count > 0).length}</div>
           <ul className="mt-4 space-y-2 text-gray-700 text-sm">
-            {stats.categories.map((cat: any) => (
+            {stats.categories.map(cat => (
               <li key={cat.value} className="flex justify-between items-center">
                 <span>{cat.label}</span>
                 <span className="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full text-xs font-medium">{cat.count}</span>

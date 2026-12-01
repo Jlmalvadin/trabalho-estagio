@@ -76,8 +76,8 @@ export default function NewPointPage() {
       setTimeout(() => {
         router.push('/admin/points');
       }, 1500);
-    } catch (err: any) {
-      setError('Erro ao criar ponto: ' + (err.message || ''));
+    } catch (err) {
+      setError('Erro ao criar ponto: ' + (err instanceof Error ? err.message : ''));
     }
   };
 

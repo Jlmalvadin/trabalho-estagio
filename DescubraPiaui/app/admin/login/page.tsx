@@ -16,7 +16,7 @@ export default function AdminLoginPage() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/admin/dashboard');
-    } catch (err: any) {
+    } catch {
       setError('Credenciais inválidas. Verifique seu e-mail e senha.');
     }
   };
