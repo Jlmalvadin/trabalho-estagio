@@ -459,30 +459,32 @@ A equipe fez reuniões online de alinhamento e revisão. Datas e frequência: **
 | Papéis definidos (Product Owner, Scrum Master) | Não formalmente | Colaboração horizontal |
 | Cerimônias (planning, daily, review, retrospectiva) | Não formalmente | Substituídas pelas reuniões online |
 
-### Entregas registradas no Git
+### Entregas por fase
 
-| Data | Commits | Entregas |
+| Fase | Data | Registro no Git |
 |---|---|---|
-| 27/09/2026 | 2 | Criação do repositório e primeiro envio do projeto |
-| 27/10/2026 | 1 | README na raiz |
-| 01/12/2026 | 52 (6 deles de merge) | Ampliação dos pontos; estabilização (build, filtros no mapa, popup, segurança, `MODO_LOCAL`, lint, celular); testes automatizados; documentação; limpeza de documentos; botão Excluir, campo cidade, endereço no popup e intervalo global do Nominatim; rastreabilidade do backlog; dados da equipe e dos testes manuais |
+| Fases 1 a 4 (código-base da Entrega 1) | **[CONFIRMAR]** | Não há commits separados por fase: o código-base chegou ao repositório em um único envio |
+| Criação do repositório e envio do código-base | 27/09/2026 | "Initial commit" e "Add files via upload" |
+| README na raiz | 27/10/2026 | "Revise README for 'Descubra Piauí' project" |
+| Fase final: estabilização, testes e documentação | 01/12/2026 | Ver `git log` |
 
-O trabalho anterior ao primeiro envio não aparece no histórico do Git.
+O desenvolvimento das fases 1 a 4 é anterior ao envio de 27/09/2026 e não está registrado
+commit a commit no histórico.
 
 ### Lições aprendidas e limitações do processo
 
 - **O que funcionou:** o backlog priorizado e as histórias de usuário deram um critério claro
   para decidir o que entrava no MVP. A rastreabilidade (seção 12) mostra o que foi entregue e o
   que ficou para depois.
-- **Sem sprints de duração fixa,** o progresso foi acompanhado pelas fases e pelas entregas, e
-  não por metas curtas. O histórico do Git concentra a maior parte dos commits em 01/12/2026, o
-  que indica pouco trabalho registrado de forma incremental ao longo das semanas.
-- **Sem papéis definidos,** as decisões de prioridade foram tomadas em conjunto. Um item Must
-  Have (HU06/RF07, login) foi adiado; com um Product Owner, a renegociação de escopo teria um
-  responsável explícito.
-- **A concentração do desenvolvimento** em um integrante agilizou as entregas, mas concentrou o
-  conhecimento. As revisões feitas pelos demais reduziram esse risco.
-- **Sem retrospectivas formais,** estas lições foram reunidas apenas no fim da Entrega 1.
+- **Login adiado:** um item Must Have (HU06/RF07) ficou para depois. A equipe preferiu não
+  publicar um admin sem autenticação verificada no servidor e adotou o `MODO_LOCAL` como
+  proteção. Com papéis definidos, essa renegociação de escopo teria um responsável explícito
+  e seria registrada no backlog no momento da decisão.
+- **Desenvolvimento concentrado:** a condução por um integrante deu agilidade e consistência ao
+  código. As revisões e ajustes dos demais ampliaram o conhecimento compartilhado; distribuir
+  também a implementação reduziria a dependência de uma só pessoa.
+- **Processo sem sprints e cerimônias formais:** o acompanhamento foi feito pelas fases e pelas
+  reuniões online, e estas lições foram reunidas ao fim da Entrega 1.
 
 **Próximo passo:** na evolução do projeto, definir papéis (Product Owner, Scrum Master e
 desenvolvedores) e trabalhar em sprints de duração fixa, com planning, review e retrospectiva.
