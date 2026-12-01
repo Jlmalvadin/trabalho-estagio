@@ -1,7 +1,7 @@
 # Apresentação — Descubra Piauí
 
-Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** ou **[CONFIRMAR]** dependem de
-informações da equipe.
+Esqueleto com 10 slides para a entrega online (slides e vídeo de demonstração), sem
+apresentação ao vivo. Itens marcados com **[CONFIRMAR]** dependem de informações da equipe.
 
 ---
 
@@ -13,7 +13,10 @@ informações da equipe.
   - João Gabriel Silva Rabelo
   - Vitor Daniel Alves Mousinho
   - João Tiago Lima Carvalho
-- Disciplina ou estágio, orientação e data: **[PREENCHER]**
+- Disciplina: Estágio
+- Professor: Mauro
+- Data: 04/12/2026, entrega online (slides e vídeo de demonstração)
+- Público: professor Mauro
 
 ---
 
@@ -21,7 +24,7 @@ informações da equipe.
 
 - Informações sobre atrativos do estado aparecem espalhadas em várias fontes
 - É difícil visualizar onde ficam e o que há por perto
-- Público-alvo e evidência do problema: **[CONFIRMAR]**
+- Público-alvo do produto e evidência do problema: **[CONFIRMAR]**
 
 ---
 
@@ -46,7 +49,8 @@ informações da equipe.
 - Sem papéis formais: colaboração horizontal
 - João Lucas Martins Silva Carvalho conduziu a maior parte do desenvolvimento; João Gabriel
   Silva Rabelo, Vitor Daniel Alves Mousinho e João Tiago Lima Carvalho revisaram e ajustaram
-- Reuniões online de alinhamento e revisão (datas e frequência: **[CONFIRMAR]**)
+- Reuniões de alinhamento e revisão presenciais e online (Discord), durante o período do
+  projeto; datas e quantidade não foram registradas
 - Backlog da Entrega 1: HU01–HU10, RF01–RF11, RNF01–RNF06
 - MoSCoW: HU01–HU07 Must Have; HU08–HU10 Should Have
 - Cronograma em 5 fases (semanas 1 a 5+) e WBS em 5 módulos (A a E)
@@ -69,13 +73,13 @@ informações da equipe.
 
 ---
 
-## 7. Demonstração
+## 7. Vídeo de demonstração
 
 - Home, mapa, abas, busca e filtro
 - Popup e "Como chegar"
 - Celular
 - Admin local: novo ponto com cidade e exclusão com confirmação
-- Ver o [roteiro de 5 minutos](roteiro-da-demonstracao.md)
+- Vídeo gravado de 3 a 5 minutos: ver o [roteiro](roteiro-da-demonstracao.md)
 
 ---
 
