@@ -2,6 +2,7 @@
 import { TouristPoint, CATEGORIES, getPointCity } from '@/types';
 import { getDriveImageUrl } from '@/lib/driveUtils';
 import { escapeHtml } from '@/lib/escapeHtml';
+import { formatFullAddress } from '@/lib/formatAddress';
 
 // Cor de cada categoria (marcador e ícone do popup)
 export function getCategoryColor(category: string): string {
@@ -62,7 +63,7 @@ export function createPopupContent(point: TouristPoint): string {
         
         <p style="margin: 6px 0; font-size: 0.85em; display: flex; align-items: center; gap: 8px;">
           <span style="color: #7f8c8d;">&#x1F4CD;</span>
-          <span><strong>Local:</strong> ${escapeHtml([point.neighborhood, getPointCity(point)].filter(Boolean).join(', '))}</span>
+          <span><strong>Endereço:</strong> ${escapeHtml(formatFullAddress(point))}</span>
         </p>
         
         ${point.phone ? `
