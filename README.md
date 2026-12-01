@@ -380,7 +380,7 @@ Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) par
 
 ## 👨‍💻 Autor
 
-**João Lucas** — joaolucas.m.s.carvalho@gmail.com
+**Equipe Descubra Piauí**
 
 Desenvolvido com ❤️ para promover o turismo no Piauí
 
