@@ -301,3 +301,34 @@ npm test
 ```
 
 Veja o [plano de testes](plano-de-testes.md) e o [relatório de testes](relatorio-de-testes.md).
+
+## 11. Próximos passos
+
+Nenhum destes itens está implementado. A ordem indica a prioridade sugerida.
+
+**Prioridade 1: consolidar o MVP**
+
+- Confirmar telefones, horários e localizações; completar os rascunhos.
+- Incluir fotos com licença de uso e crédito, com visualização ampliada e várias fotos por ponto.
+- Configurar CI para executar build, lint e testes.
+- Testar o site publicado em celulares reais e em outros navegadores.
+
+**Prioridade 2: administração**
+
+- Login verificado no servidor e banco de dados (por exemplo, Firestore).
+- Excluir pontos, escolher a cidade e definir coordenadas clicando no mapa.
+- Pré-visualização do ponto, envio de imagens e cópia de segurança dos dados.
+
+**Prioridade 3: experiência do visitante**
+
+- Compartilhar o link de um ponto específico e salvar favoritos.
+- Mostrar a localização do usuário e a distância até cada ponto.
+- Busca que ignore acentos e sugira resultados.
+- Informações de acessibilidade dos locais.
+- Uso sem internet e instalação como aplicativo (PWA).
+
+**Prioridade 4: alcance**
+
+- Uma página por ponto, com metadados, `sitemap` e dados estruturados.
+- Versões em inglês e espanhol.
+- Monitoramento de erros e estatísticas de acesso, respeitando a privacidade.
