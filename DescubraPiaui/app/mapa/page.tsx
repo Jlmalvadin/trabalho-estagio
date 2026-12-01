@@ -90,9 +90,9 @@ export default function MapaPage() {
   }
 
   return (
-    <main className="h-screen flex flex-col md:flex-row overflow-hidden">
+    <main className="h-dvh flex flex-col md:flex-row overflow-hidden">
       {/* Sidebar - Responsivo */}
-      <div className="w-full md:w-96 h-1/2 md:h-full flex-shrink-0 border-b md:border-b-0 md:border-r border-gray-200 bg-white shadow-lg overflow-hidden">
+      <div className="w-full md:w-96 h-[58%] md:h-full flex-shrink-0 border-b md:border-b-0 md:border-r border-gray-200 bg-white shadow-lg overflow-hidden">
         <Sidebar
           points={scopedPoints}
           filteredPoints={filteredPoints}
@@ -108,7 +108,7 @@ export default function MapaPage() {
       </div>
 
       {/* Map */}
-      <div className="flex-1 h-1/2 md:h-full">
+      <div className="flex-1 min-h-0 md:h-full">
         <Map
           points={filteredPoints}
           scope={scope}
