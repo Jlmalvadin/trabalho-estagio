@@ -6,11 +6,14 @@ para o Google Maps.
 
 O código está na pasta [`DescubraPiaui/`](DescubraPiaui).
 
+Projeto acadêmico do Estágio, com tema proposto pelo professor Mauro. Não há continuidade
+prevista nem versão publicada: o uso é local (veja [Instalar](#instalar) e [Rodar](#rodar)).
+
 ## Escopo do MVP
 
 | Incluído | Não incluído |
 |---|---|
-| Página inicial e mapa públicos, somente leitura | Edição de dados no site publicado |
+| Página inicial e mapa públicos, somente leitura | Edição de dados fora do modo local |
 | Abas, lista, busca, filtro e popup | Login e banco de dados |
 | Layout para computador e celular | Fotos dos locais |
 | Admin local: listar, criar (com cidade), editar e excluir | Campo cidade na tela de editar |
@@ -59,7 +62,7 @@ npm start
 3. Reinicie o servidor e abra http://localhost:3000/admin.
 
 > **Atenção:** o admin não pede senha. Use o modo local apenas no seu computador e **nunca**
-> defina `MODO_LOCAL=true` no site publicado. Como o `npm start` aceita conexões da rede, em
+> defina `MODO_LOCAL=true` em um site publicado. Como o `npm start` aceita conexões da rede, em
 > modo local use `npm start -- -H 127.0.0.1`.
 >
 > Salvar ou excluir no admin altera `data/points.json`.
@@ -74,7 +77,9 @@ npm run build
 
 São 123 testes automatizados; eles não usam a rede e não alteram `data/points.json`.
 
-## Publicar
+## Se for publicado
+
+O projeto não foi publicado. Caso alguém o publique numa evolução futura:
 
 - Defina a pasta raiz do projeto como `DescubraPiaui`.
 - Não crie a variável `MODO_LOCAL`.

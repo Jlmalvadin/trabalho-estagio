@@ -253,14 +253,13 @@ Erros:
 
 ## 7. Decisões de design
 
-Os motivos devem ser confirmados pela equipe. Na coluna de alternativas, só aparece sem marca
-o que o código permite justificar; o restante está como **[CONFIRMAR]**.
+As alternativas descartadas são justificadas pelo código ou pela Entrega 1.
 
 | Decisão | Motivo | Alternativa descartada |
 |---|---|---|
 | Dados em arquivo JSON | Simples para o MVP, sem servidor de banco; o arquivo é versionado junto com o código | Firestore: `lib/firebase.ts` o inicializa, mas as telas e a API não o usam |
-| Leaflet com imagens do OpenStreetMap | Biblioteca aberta, usada sem chave de API, com agrupamento de marcadores | Outro provedor de mapas, como o Mapbox **[CONFIRMAR]** |
-| Nominatim para geocodificação | Baseado no OpenStreetMap e usado sem chave de API, só na escrita | Serviço pago, como Google Maps ou Mapbox Geocoding **[CONFIRMAR]** |
+| Leaflet com imagens do OpenStreetMap | Biblioteca aberta, usada sem chave de API, com agrupamento de marcadores | A Entrega 1 justifica a escolha pelo baixo custo operacional e pelo uso de dados abertos (OpenStreetMap, Leaflet e Nominatim gratuitos). Alternativas pagas (por exemplo, Mapbox ou serviços de geocodificação pagos) não foram avaliadas formalmente. |
+| Nominatim para geocodificação | Baseado no OpenStreetMap e usado sem chave de API, só na escrita | A Entrega 1 justifica a escolha pelo baixo custo operacional e pelo uso de dados abertos (OpenStreetMap, Leaflet e Nominatim gratuitos). Alternativas pagas (por exemplo, Mapbox ou serviços de geocodificação pagos) não foram avaliadas formalmente. |
 | `MODO_LOCAL` | O MVP não tem login nem banco de dados; assim, a escrita fica restrita à máquina local | Admin protegido só pela tela de login: ela existe, mas o admin e a API não verificam a sessão |
 | Filtro no navegador | Lista e marcadores usam o mesmo resultado, sem nova chamada à API | Filtrar pela API: ela aceita `q` e `category`, mas o mapa não os usa |
 | Popup em HTML com escape | O Leaflet recebe texto HTML; todo dado é escapado antes | Inserir os dados sem tratamento: era a versão anterior, com risco de XSS |
@@ -293,7 +292,7 @@ alterar os dados. Por isso, `npm run dev` aceita conexões só do próprio compu
 8. Telefones, horários, descrições e parte das coordenadas não foram confirmados.
 9. Salvar pelo admin muda as quebras de linha do arquivo JSON, gerando um diff grande.
 10. `scripts/migrate-to-firestore.js` não funciona e está fora do lint.
-11. O site publicado, outros navegadores e celulares reais ainda não foram testados.
+11. O site não foi publicado; outros navegadores e celulares reais não foram testados.
 
 ## 10. Qualidade
 
@@ -305,16 +304,18 @@ npm test
 
 São 123 testes automatizados (Vitest). Veja o [plano de testes](plano-de-testes.md) e o [relatório de testes](relatorio-de-testes.md).
 
-## 11. Próximos passos
+## 11. Recomendações para uma evolução futura
 
-Nenhum destes itens está implementado. A ordem indica a prioridade sugerida.
+O projeto não terá continuidade: o tema foi proposto pelo professor Mauro para o Estágio.
+Os itens abaixo não estão implementados e ficam como recomendações, na ordem de prioridade
+sugerida.
 
 **Prioridade 1: consolidar o MVP**
 
 - Confirmar telefones, horários e localizações; completar os rascunhos.
 - Incluir fotos com licença de uso e crédito, com visualização ampliada e várias fotos por ponto.
 - Configurar CI para executar build, lint e testes.
-- Testar o site publicado em celulares reais e em outros navegadores.
+- Publicar o site e testá-lo em celulares reais e em outros navegadores.
 
 **Prioridade 2: administração**
 
@@ -367,7 +368,7 @@ Estado verificado no código do branch `backlog-ajustes` em 01/12/2026. Os casos
 | RF05 | Popup | Atendido | `lib/popupContent.ts`, `lib/formatAddress.ts`, `lib/escapeHtml.ts` | Com endereço completo e escape contra XSS |
 | RF06 | Rota no Google Maps | Atendido | `lib/popupContent.ts` | |
 | RF07 | Autenticação do admin | **Não atendido** | `app/admin/layout.tsx`, `lib/localMode.ts` | Adiada por decisão da equipe; mitigada pelo `MODO_LOCAL` (admin 404 e escrita 403 fora da máquina local) |
-| RF08 | CRUD | Parcial | `app/api/points/route.ts`, telas do admin | Completo no modo local; desativado no site publicado |
+| RF08 | CRUD | Parcial | `app/api/points/route.ts`, telas do admin | Completo no modo local; desativado fora dele |
 | RF09 | Publicação | Atendido | `app/api/points/route.ts` (filtro `published`), campo "Publicado" no admin | Rascunhos só aparecem no modo local |
 | RF10 | Geocodificação com fallback | Atendido | `lib/geocode.ts` | Endereço, CEP e bairro |
 | RF11 | Imagens do Drive | **Não atendido (adiado)** | `lib/driveUtils.ts` | Suporte no código, sem imagens cadastradas |
@@ -486,5 +487,5 @@ commit a commit no histórico.
 - **Processo sem sprints e cerimônias formais:** o acompanhamento foi feito pelas fases e pelas
   reuniões presenciais e online, e estas lições foram reunidas ao fim da Entrega 1.
 
-**Próximo passo:** na evolução do projeto, definir papéis (Product Owner, Scrum Master e
+**Recomendação para uma evolução futura:** definir papéis (Product Owner, Scrum Master e
 desenvolvedores) e trabalhar em sprints de duração fixa, com planning, review e retrospectiva.

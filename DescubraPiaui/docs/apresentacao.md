@@ -1,7 +1,7 @@
 # Apresentação — Descubra Piauí
 
 Esqueleto com 10 slides para a entrega online (slides e vídeo de demonstração), sem
-apresentação ao vivo. Itens marcados com **[CONFIRMAR]** dependem de informações da equipe.
+apresentação ao vivo.
 
 ---
 
@@ -17,14 +17,18 @@ apresentação ao vivo. Itens marcados com **[CONFIRMAR]** dependem de informaç
 - Professor: Mauro
 - Data: 04/12/2026, entrega online (slides e vídeo de demonstração)
 - Público: professor Mauro
+- Tema proposto pelo professor Mauro; projeto acadêmico, sem continuidade prevista
 
 ---
 
 ## 2. Problema
 
-- Informações sobre atrativos do estado aparecem espalhadas em várias fontes
-- É difícil visualizar onde ficam e o que há por perto
-- Público-alvo do produto e evidência do problema: **[CONFIRMAR]**
+- As informações turísticas do Piauí estão dispersas em portais desatualizados e redes sociais,
+  muitas vezes sem coordenadas, horários claros ou categorização
+- Público-alvo do produto:
+  - **Turista ou visitante:** localizar atrativos, ver horários e telefones, traçar rotas
+  - **Morador local:** filtrar por categoria e descobrir locais
+  - **Administrador ou curador:** cadastrar e atualizar pontos
 
 ---
 
@@ -57,7 +61,7 @@ apresentação ao vivo. Itens marcados com **[CONFIRMAR]** dependem de informaç
 - Backlog revisado: login (HU06/RF07) e imagens (HU09/RF11) adiados
 - Entregas incrementais, agrupadas por data no histórico do Git
 - Não usados formalmente: sprints de duração fixa, papéis definidos e cerimônias
-- Lição: definir papéis e sprints na evolução do projeto
+- Recomendação para uma evolução futura: definir papéis e sprints
 - Entregas: código-base enviado ao repositório em 27/09; fase final de estabilização, testes e
   documentação em 01/12 (ver `git log`); entrega em 04/12
 - Detalhes na [documentação técnica, seção 13](documentacao-tecnica.md)
@@ -109,8 +113,9 @@ apresentação ao vivo. Itens marcados com **[CONFIRMAR]** dependem de informaç
 
 ---
 
-## 10. Próximos passos
+## 10. Recomendações para uma evolução futura
 
+- O projeto não terá continuidade; estes itens ficam como recomendações
 - Confirmar dados e completar os rascunhos
 - Incluir fotos com licença de uso e crédito
 - Login verificado no servidor e banco de dados

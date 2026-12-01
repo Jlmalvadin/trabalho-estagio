@@ -30,7 +30,7 @@ parte.
 | 3. Busca e filtros | 1:30–2:15 | Buscar "museu", limpar, categoria Parque; opcional: modo celular (F12, 375 × 667) | "A busca e as categorias filtram a lista e os marcadores ao mesmo tempo. No celular, a lista fica em cima e o mapa embaixo." |
 | 4. Admin local | 2:15–3:15 | `/admin`: lista; novo ponto com cidade; excluir esse ponto, confirmando | "O painel só funciona no computador da equipe. Aqui cadastro um ponto com a cidade e excluo com confirmação. No site publicado, o painel não existe e a escrita é bloqueada." |
 | 5. Testes e documentação | 3:15–4:00 | Terminal: `npm test`; pasta `docs/` | "São 123 testes automatizados, sem usar a rede e sem alterar os dados. A documentação traz o plano e o relatório de testes e a rastreabilidade do backlog." |
-| 6. Limitações e próximos passos | 4:00–4:45 | Slide de limitações ou a seção 12 da documentação técnica | "O login e as fotos ficaram para depois, por decisão de escopo; o admin está protegido pelo modo local. Os próximos passos são completar os dados, incluir fotos, adotar login com banco de dados e automatizar os testes." |
+| 6. Limitações e recomendações | 4:00–4:45 | Slide de limitações ou a seção 12 da documentação técnica | "O login e as fotos ficaram para depois, por decisão de escopo; o admin está protegido pelo modo local. O projeto não terá continuidade; como recomendações para uma evolução futura, ficam completar os dados, incluir fotos, adotar login com banco de dados e automatizar os testes." |
 
 Para ficar perto de 3 minutos, encurte as falas e deixe o modo celular de fora.
 

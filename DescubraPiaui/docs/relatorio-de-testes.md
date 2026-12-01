@@ -115,5 +115,6 @@ Dentro do escopo testado, os requisitos atendidos estão cobertos. HU06/RF07 e H
 fora por decisão de escopo (ver o backlog revisado na
 [documentação técnica](documentacao-tecnica.md)).
 
-Recomendação: publicar **sem** a variável `MODO_LOCAL` e repetir no site publicado os casos
-CM-01 a CM-07, CM-09 a CM-12, estes em um celular real, anexando as capturas.
+O site não foi publicado e o projeto não terá continuidade. Como recomendação para uma evolução
+futura: publicar **sem** a variável `MODO_LOCAL` e repetir no site publicado os casos CM-01 a
+CM-07 e CM-09 a CM-12, estes em um celular real.
