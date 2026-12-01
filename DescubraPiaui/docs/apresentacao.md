@@ -1,13 +1,18 @@
 # Apresentação — Descubra Piauí
 
-Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informações da equipe.
+Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** ou **[CONFIRMAR]** dependem de
+informações da equipe.
 
 ---
 
 ## 1. Descubra Piauí
 
 - Mapa de pontos turísticos do Piauí
-- Equipe: **[PREENCHER]**
+- Equipe:
+  - João Lucas Martins Silva Carvalho
+  - João Gabriel Silva Rabelo
+  - Vitor Daniel Alves Mousinho
+  - João Tiago Lima Carvalho
 - Disciplina ou estágio, orientação e data: **[PREENCHER]**
 
 ---
@@ -16,7 +21,7 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 
 - Informações sobre atrativos do estado aparecem espalhadas em várias fontes
 - É difícil visualizar onde ficam e o que há por perto
-- Público-alvo e evidência do problema: **[PREENCHER / CONFIRMAR]**
+- Público-alvo e evidência do problema: **[CONFIRMAR]**
 
 ---
 
@@ -38,14 +43,14 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 
 ## 5. Scrum
 
-- Papéis (Product Owner, Scrum Master, time): **[PREENCHER]**
-- Duração e quantidade de sprints: **[PREENCHER]**
+- Papéis (Product Owner, Scrum Master, desenvolvedores): **[CONFIRMAR]**
+- Duração e quantidade de sprints: **[CONFIRMAR]**
 - Backlog da Entrega 1: HU01–HU10, RF01–RF11, RNF01–RNF06
 - MoSCoW: HU01–HU07 Must Have; HU08–HU10 Should Have
 - Cronograma em 5 fases (semanas 1 a 5+) e WBS em 5 módulos (A a E)
 - Backlog revisado: login (HU06/RF07) e imagens (HU09/RF11) adiados
-- Entregas por sprint e quadro de tarefas: **[PREENCHER] [PRINT]**
-- Cerimônias realizadas e lições da retrospectiva: **[PREENCHER]**
+- Entregas por sprint e quadro de tarefas: **[CONFIRMAR] [PRINT]**
+- Cerimônias realizadas e lições da retrospectiva: **[CONFIRMAR]**
 - Apoio do histórico do Git: início em 27/09, revisão do README em 27/10, estabilização,
   testes, documentação e ajustes do backlog em 01/12; entrega em 04/12
 - Detalhes na [documentação técnica, seção 13](documentacao-tecnica.md)
@@ -78,7 +83,8 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 - 14 casos manuais, incluindo celular simulado em 375 e 508 px
 - Matriz requisito → casos no [plano de testes](plano-de-testes.md)
 - Build e lint sem erros
-- Quem executou os casos manuais: **[PREENCHER]** (ver o
+- Casos manuais: CM-01 a CM-10 pelo Claude Code (assistente de IA) e CM-11 a CM-14 por
+  João Lucas Martins Silva Carvalho; todos passaram (ver o
   [relatório](relatorio-de-testes.md))
 - **[PRINT]** saída do `npm test`
 
