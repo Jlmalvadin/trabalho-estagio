@@ -41,7 +41,8 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 - Papéis (Product Owner, Scrum Master, time): **[PREENCHER]**
 - Duração e quantidade de sprints: **[PREENCHER]**
 - Backlog da Entrega 1: HU01–HU10, RF01–RF11, RNF01–RNF06
-- Prioridade MoSCoW e as 5 fases do cronograma: **[CONFIRMAR]**
+- MoSCoW: HU01–HU07 Must Have; HU08–HU10 Should Have
+- Cronograma em 5 fases (semanas 1 a 5+) e WBS em 5 módulos (A a E)
 - Backlog revisado: login (HU06/RF07) e imagens (HU09/RF11) adiados
 - Entregas por sprint e quadro de tarefas: **[PREENCHER] [PRINT]**
 - Cerimônias realizadas e lições da retrospectiva: **[PREENCHER]**
