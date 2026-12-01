@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { escapeHtml } from '@/lib/escapeHtml';
+import { formatFullAddress } from '@/lib/formatAddress';
 import { createPopupContent } from '@/lib/popupContent';
 import { point } from './fixtures';
 
@@ -29,7 +30,7 @@ describe('escapeHtml', () => {
 });
 
 describe('popup do mapa contra XSS', () => {
-  it.each(['title', 'subtitle', 'description', 'phone', 'schedule', 'neighborhood', 'city'] as const)(
+  it.each(['title', 'subtitle', 'description', 'phone', 'schedule', 'address', 'neighborhood', 'city', 'cep'] as const)(
     'não cria elementos a partir do campo %s', field => {
       const popup = render({ [field]: PAYLOAD });
       expect(popup.querySelector('script')).toBeNull();
@@ -65,7 +66,34 @@ describe('popup do mapa contra XSS', () => {
   it('exibe o conteúdo normal do ponto', () => {
     const popup = render({ phone: '(86) 3221-0000' });
     expect(popup.querySelector('h3')?.textContent?.trim()).toBe('Museu do Piauí');
-    expect(popup.textContent).toContain('Centro, Teresina');
+    expect(popup.textContent).toContain('Endereço: Rua Areolino de Abreu, Centro, Teresina - PI');
     expect(popup.querySelector('a[href^="tel:"]')?.textContent).toBe('(86) 3221-0000');
   });
 });
+
+describe('endereço completo no popup', () => {
+  const base = { address: 'Rua A, 10', neighborhood: 'Centro', city: 'Parnaíba' };
+
+  it('reúne logradouro, bairro, cidade, estado e CEP', () => {
+    expect(formatFullAddress({ ...base, cep: '64200-000' })).toBe('Rua A, 10, Centro, Parnaíba - PI, CEP 64200-000');
+  });
+
+  it('usa Teresina quando não há cidade', () => {
+    expect(formatFullAddress({ address: 'Rua B' })).toBe('Rua B, Teresina - PI');
+  });
+
+  it('não repete bairro ou cidade já escritos no endereço', () => {
+    expect(formatFullAddress({ ...base, address: 'Praça da Graça, centro, Parnaíba' })).toBe('Praça da Graça, centro, Parnaíba - PI');
+  });
+
+  it('não confunde parte do nome da rua com a cidade', () => {
+    expect(formatFullAddress({ address: 'Rua dos Altos', city: 'Altos' })).toBe('Rua dos Altos, Altos - PI');
+  });
+
+  it('aparece escapado no popup', () => {
+    const popup = render({ address: 'Rua <b>X</b> & "Y"' });
+    expect(popup.querySelector('b')).toBeNull();
+    expect(popup.textContent).toContain('Rua <b>X</b> & "Y", Centro, Teresina - PI');
+  });
+});
+

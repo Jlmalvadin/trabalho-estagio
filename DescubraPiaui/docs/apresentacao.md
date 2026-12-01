@@ -23,7 +23,7 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 ## 3. Solução
 
 - Mapa interativo com 95 pontos publicados (29 em Teresina, 66 no restante do estado)
-- Abas, busca, filtro por categoria, popup e "Como chegar"
+- Abas, busca, filtro por categoria, popup com endereço completo e "Como chegar"
 - Uso no computador e no celular, sem cadastro
 - **[PRINT]** tela do mapa
 
@@ -31,7 +31,7 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 
 ## 4. Escopo do MVP
 
-- **Entra:** site público somente leitura e admin local
+- **Entra:** site público somente leitura e admin local (criar com cidade, editar e excluir)
 - **Fica para depois:** login, banco de dados, fotos e edição online
 
 ---
@@ -40,11 +40,15 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 
 - Papéis (Product Owner, Scrum Master, time): **[PREENCHER]**
 - Duração e quantidade de sprints: **[PREENCHER]**
-- Product backlog (principais itens): **[PREENCHER]**
+- Backlog da Entrega 1: HU01–HU10, RF01–RF11, RNF01–RNF06
+- MoSCoW: HU01–HU07 Must Have; HU08–HU10 Should Have
+- Cronograma em 5 fases (semanas 1 a 5+) e WBS em 5 módulos (A a E)
+- Backlog revisado: login (HU06/RF07) e imagens (HU09/RF11) adiados
 - Entregas por sprint e quadro de tarefas: **[PREENCHER] [PRINT]**
 - Cerimônias realizadas e lições da retrospectiva: **[PREENCHER]**
-- Apoio do histórico do Git: início em 27/09, revisão do README em 27/10, estabilização e
-  testes em 01/12; entrega em 04/12
+- Apoio do histórico do Git: início em 27/09, revisão do README em 27/10, estabilização,
+  testes, documentação e ajustes do backlog em 01/12; entrega em 04/12
+- Detalhes na [documentação técnica, seção 13](documentacao-tecnica.md)
 
 ---
 
@@ -62,16 +66,17 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 - Home, mapa, abas, busca e filtro
 - Popup e "Como chegar"
 - Celular
-- Admin local
+- Admin local: novo ponto com cidade e exclusão com confirmação
 - Ver o [roteiro de 5 minutos](roteiro-da-demonstracao.md)
 
 ---
 
 ## 8. Testes
 
-- 99 testes automatizados (Vitest): filtro, validação, API nos dois modos, admin, XSS e
-  geocodificação simulada
-- 10 casos manuais, incluindo celular simulado em 375 px
+- 123 testes automatizados (Vitest): filtro, validação, API nos dois modos, admin, exclusão,
+  cidade, XSS, endereço no popup e geocodificação com intervalo de 1100 ms
+- 14 casos manuais, incluindo celular simulado em 375 e 508 px
+- Matriz requisito → casos no [plano de testes](plano-de-testes.md)
 - Build e lint sem erros
 - Quem executou os casos manuais: **[PREENCHER]** (ver o
   [relatório](relatorio-de-testes.md))
@@ -79,9 +84,11 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 
 ---
 
-## 9. Limitações
+## 9. Limitações e status do backlog
 
-- Sem fotos, sem login e sem botão de excluir
+- Backlog: atendidos HU01–HU05, HU08, HU10, RF01–RF06, RF09, RF10 e RNF01–RNF06; parciais HU07 e RF08 (admin só no modo local; edição sem cidade); não atendidos, por decisão de escopo, HU06/RF07 (login) e HU09/RF11 (imagens).
+- Sem fotos e sem login; admin só no modo local
+- Tela de editar sem o campo cidade
 - 26 rascunhos, 25 deles sem coordenadas
 - Telefones, horários e parte das localizações não confirmados
 - Gravação em JSON não funciona em hospedagem somente leitura
@@ -94,6 +101,6 @@ Esqueleto com 10 slides. Itens marcados com **[PREENCHER]** dependem de informa�
 - Confirmar dados e completar os rascunhos
 - Incluir fotos com licença de uso e crédito
 - Login verificado no servidor e banco de dados
-- Excluir pontos e escolher a cidade no admin
+- Campo cidade na tela de editar
 - CI para build, lint e testes
 - Testar em celulares reais

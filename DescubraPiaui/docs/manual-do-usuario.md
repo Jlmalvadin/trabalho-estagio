@@ -63,7 +63,7 @@ O número ao lado de cada categoria indica quantos locais há na aba.
 ## 6. Ver os detalhes de um local (popup)
 
 Toque em um local da **lista** ou em um **marcador** do mapa. Abre uma janelinha com nome,
-categoria, localização e descrição. Alguns locais mostram também telefone e horário.
+categoria, endereço completo e descrição. Alguns locais mostram também telefone e horário.
 
 - No celular, **role dentro da janelinha** para ver o restante.
 - Para fechar, toque no **×**.
