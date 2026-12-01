@@ -43,7 +43,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 animate-fadeIn animation-delay-1000">
             <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all hover:scale-105 shadow-lg">
               <div className="text-4xl text-white mb-3">📍</div>
-              <div className="text-2xl font-bold text-white mb-1">15+</div>
+              <div className="text-2xl font-bold text-white mb-1">90+</div>
               <div className="text-white/80">Locais Incríveis</div>
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all hover:scale-105 shadow-lg">
