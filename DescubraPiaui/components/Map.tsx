@@ -113,14 +113,14 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
     });
 
     // Ajustar visualização para mostrar todos os marcadores
-    if (points.length > 0 && markersRef.current.getBounds().isValid()) {
-      setTimeout(() => {
-        mapRef.current!.fitBounds(markersRef.current!.getBounds(), {
-          padding: [50, 50],
-          maxZoom: 13,
-        });
-      }, 100);
-    }
+    if (points.length === 0) return;
+    const timer = setTimeout(() => {
+      const bounds = markersRef.current?.getBounds();
+      if (bounds?.isValid()) {
+        mapRef.current?.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
+      }
+    }, 100);
+    return () => clearTimeout(timer);
   }, [points, mapLoaded, onMarkerClick]);
 
   // Centralizar no ponto selecionado

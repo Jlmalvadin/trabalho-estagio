@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { TouristPoint, RegionScope, isInScope } from '@/types';
+import { filterPoints } from '@/lib/filterPoints';
 import Sidebar from '@/components/Sidebar';
 
 // Importar Map dinamicamente para evitar problemas de SSR
@@ -23,6 +24,8 @@ export default function MapaPage() {
   const [loading, setLoading] = useState(true);
   const [selectedPoint, setSelectedPoint] = useState<string | null>(null);
   const [scope, setScope] = useState<RegionScope>('teresina');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   // Permite abrir direto no recorte do estado via /mapa?regiao=piaui
   useEffect(() => {
@@ -35,8 +38,15 @@ export default function MapaPage() {
     [points, scope]
   );
 
+  // Mesma lista filtrada alimenta a barra lateral e os marcadores
+  const filteredPoints = useMemo(
+    () => filterPoints(scopedPoints, searchQuery, selectedCategory),
+    [scopedPoints, searchQuery, selectedCategory]
+  );
+
   const handleScopeChange = (newScope: RegionScope) => {
     setScope(newScope);
+    setSelectedCategory('');
     setSelectedPoint(null);
     const url = new URL(window.location.href);
     if (newScope === 'piaui') url.searchParams.set('regiao', 'piaui');
@@ -81,6 +91,11 @@ export default function MapaPage() {
       <div className="w-full md:w-96 h-1/2 md:h-full flex-shrink-0 border-b md:border-b-0 md:border-r border-gray-200 bg-white shadow-lg overflow-hidden">
         <Sidebar
           points={scopedPoints}
+          filteredPoints={filteredPoints}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
           selectedPoint={selectedPoint}
           onPointSelect={setSelectedPoint}
           scope={scope}
@@ -91,7 +106,7 @@ export default function MapaPage() {
       {/* Map */}
       <div className="flex-1 h-1/2 md:h-full">
         <Map
-          points={scopedPoints}
+          points={filteredPoints}
           scope={scope}
           selectedPoint={selectedPoint}
           onMarkerClick={setSelectedPoint}
