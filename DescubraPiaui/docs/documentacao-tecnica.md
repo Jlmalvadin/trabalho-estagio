@@ -396,8 +396,7 @@ Estado verificado no código do branch `backlog-ajustes` em 01/12/2026. Os casos
 
 Prioridades, fases e módulos seguem o documento oficial da Entrega 1
 (`Documentacao_Descubra_Piaui-v3`). A coluna "Situação no código" foi verificada neste
-repositório. Itens que não constam nem do documento nem do repositório estão como
-**[CONFIRMAR]**.
+repositório. As informações sobre a equipe e o processo foram dadas pelos integrantes.
 
 ### Backlog priorizado (MoSCoW)
 
@@ -432,7 +431,7 @@ As datas de início de cada semana não constam do repositório.
 | D. Painel Admin | `app/admin/`, `lib/firebase.ts` |
 | E. Testes | `tests/`, `vitest.config.mts`, `docs/plano-de-testes.md`, `docs/relatorio-de-testes.md` |
 
-### Equipe e cerimônias
+### Equipe e organização
 
 Integrantes:
 
@@ -441,9 +440,24 @@ Integrantes:
 - Vitor Daniel Alves Mousinho
 - João Tiago Lima Carvalho
 
-- Papéis (Product Owner, Scrum Master, time): **[CONFIRMAR]**
-- Sprints realizadas: **[CONFIRMAR]**
-- Cerimônias realizadas: **[CONFIRMAR]**
+Não houve papéis formais (Product Owner, Scrum Master): todos colaboraram de forma horizontal.
+João Lucas Martins Silva Carvalho conduziu a maior parte do desenvolvimento; João Gabriel Silva
+Rabelo, Vitor Daniel Alves Mousinho e João Tiago Lima Carvalho revisaram e ajustaram o trabalho.
+
+A equipe fez reuniões online de alinhamento e revisão. Datas e frequência: **[CONFIRMAR]**.
+
+### Processo: Scrum adaptado
+
+| Prática | Usada? | Como |
+|---|---|---|
+| Backlog priorizado | Sim | Histórias classificadas por MoSCoW (ver acima) |
+| Histórias de usuário | Sim | HU01 a HU10, ligadas a RF e RNF |
+| Cronograma em fases | Sim | 5 fases da Entrega 1 |
+| Reuniões de alinhamento e revisão | Sim | Online |
+| Entregas incrementais | Sim | Agrupadas por data a partir do `git log` (tabela abaixo) |
+| Sprints de duração fixa | Não formalmente | — |
+| Papéis definidos (Product Owner, Scrum Master) | Não formalmente | Colaboração horizontal |
+| Cerimônias (planning, daily, review, retrospectiva) | Não formalmente | Substituídas pelas reuniões online |
 
 ### Entregas registradas no Git
 
@@ -451,6 +465,24 @@ Integrantes:
 |---|---|---|
 | 27/09/2026 | 2 | Criação do repositório e primeiro envio do projeto |
 | 27/10/2026 | 1 | README na raiz |
-| 01/12/2026 | 33 no `main` (4 deles de merge) e 3 em `backlog-ajustes` | Ampliação dos pontos; estabilização (build, filtros no mapa, popup, segurança, `MODO_LOCAL`, lint, celular); testes automatizados; documentação; limpeza de documentos; botão Excluir, campo cidade, endereço no popup e intervalo global do Nominatim |
+| 01/12/2026 | 52 (6 deles de merge) | Ampliação dos pontos; estabilização (build, filtros no mapa, popup, segurança, `MODO_LOCAL`, lint, celular); testes automatizados; documentação; limpeza de documentos; botão Excluir, campo cidade, endereço no popup e intervalo global do Nominatim; rastreabilidade do backlog; dados da equipe e dos testes manuais |
 
 O trabalho anterior ao primeiro envio não aparece no histórico do Git.
+
+### Lições aprendidas e limitações do processo
+
+- **O que funcionou:** o backlog priorizado e as histórias de usuário deram um critério claro
+  para decidir o que entrava no MVP. A rastreabilidade (seção 12) mostra o que foi entregue e o
+  que ficou para depois.
+- **Sem sprints de duração fixa,** o progresso foi acompanhado pelas fases e pelas entregas, e
+  não por metas curtas. O histórico do Git concentra a maior parte dos commits em 01/12/2026, o
+  que indica pouco trabalho registrado de forma incremental ao longo das semanas.
+- **Sem papéis definidos,** as decisões de prioridade foram tomadas em conjunto. Um item Must
+  Have (HU06/RF07, login) foi adiado; com um Product Owner, a renegociação de escopo teria um
+  responsável explícito.
+- **A concentração do desenvolvimento** em um integrante agilizou as entregas, mas concentrou o
+  conhecimento. As revisões feitas pelos demais reduziram esse risco.
+- **Sem retrospectivas formais,** estas lições foram reunidas apenas no fim da Entrega 1.
+
+**Próximo passo:** na evolução do projeto, definir papéis (Product Owner, Scrum Master e
+desenvolvedores) e trabalhar em sprints de duração fixa, com planning, review e retrospectiva.
