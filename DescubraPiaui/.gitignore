@@ -21,6 +21,9 @@ yarn-error.log*
 # Deploy
 .vercel/
 
+# Arquivo para agentes de IA, recriado pelo next dev
+AGENTS.md
+
 # Sistema operacional
 .DS_Store
 Thumbs.db
