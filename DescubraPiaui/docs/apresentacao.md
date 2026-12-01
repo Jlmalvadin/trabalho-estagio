@@ -41,16 +41,19 @@ informações da equipe.
 
 ---
 
-## 5. Scrum
+## 5. Gestão: Scrum adaptado
 
-- Papéis (Product Owner, Scrum Master, desenvolvedores): **[CONFIRMAR]**
-- Duração e quantidade de sprints: **[CONFIRMAR]**
+- Sem papéis formais: colaboração horizontal
+- João Lucas Martins Silva Carvalho conduziu a maior parte do desenvolvimento; João Gabriel
+  Silva Rabelo, Vitor Daniel Alves Mousinho e João Tiago Lima Carvalho revisaram e ajustaram
+- Reuniões online de alinhamento e revisão (datas e frequência: **[CONFIRMAR]**)
 - Backlog da Entrega 1: HU01–HU10, RF01–RF11, RNF01–RNF06
 - MoSCoW: HU01–HU07 Must Have; HU08–HU10 Should Have
 - Cronograma em 5 fases (semanas 1 a 5+) e WBS em 5 módulos (A a E)
 - Backlog revisado: login (HU06/RF07) e imagens (HU09/RF11) adiados
-- Entregas por sprint e quadro de tarefas: **[CONFIRMAR] [PRINT]**
-- Cerimônias realizadas e lições da retrospectiva: **[CONFIRMAR]**
+- Entregas incrementais, agrupadas por data no histórico do Git
+- Não usados formalmente: sprints de duração fixa, papéis definidos e cerimônias
+- Lição: definir papéis e sprints na evolução do projeto
 - Apoio do histórico do Git: início em 27/09, revisão do README em 27/10, estabilização,
   testes, documentação e ajustes do backlog em 01/12; entrega em 04/12
 - Detalhes na [documentação técnica, seção 13](documentacao-tecnica.md)
