@@ -353,7 +353,7 @@ Estado verificado no código do branch `backlog-ajustes` em 01/12/2026. Os casos
 | HU06 | Login Firebase | **Não atendido** | `app/admin/login/page.tsx`, `lib/firebase.ts` | Adiada por decisão da equipe. Tela existe, sem credenciais e sem proteger o admin. Mitigação: `MODO_LOCAL` |
 | HU07 | Cadastrar, editar e excluir | Parcial | `app/admin/points/new/page.tsx`, `app/admin/points/[id]/edit/page.tsx`, `app/admin/points/DeletePointButton.tsx`, `app/api/points/route.ts` | Funciona apenas no modo local; a edição não tem o campo cidade |
 | HU08 | Geocodificação automática | Atendido | `lib/geocode.ts`, `app/api/points/route.ts` | Usada ao criar ou editar sem coordenadas |
-| HU09 | Imagens do Google Drive | **Não atendido (adiado)** | `lib/driveUtils.ts`, `lib/popupContent.ts` | Should Have. O código exibe imagens, mas nenhum ponto tem `imageIds` |
+| HU09 | Imagens do Google Drive | **Não atendido (adiado)** | `lib/driveUtils.ts`, `lib/popupContent.ts` | Should Have. O código exibe imagens a partir do ID do arquivo (sem parser de URLs), mas nenhum ponto tem `imageIds` |
 | HU10 | Responsivo | Atendido | `app/mapa/page.tsx`, `components/Sidebar.tsx`, `app/globals.css` | Verificado em simulação (375 e 508 px), não em aparelho real |
 
 ### Requisitos funcionais
@@ -387,39 +387,56 @@ Estado verificado no código do branch `backlog-ajustes` em 01/12/2026. Os casos
 
 | Item | Situação | Motivo do desvio |
 |---|---|---|
-| HU06 / RF07 | Adiado para depois da Entrega 1 | Decisão da equipe: sem login verificado no servidor e sem banco, publicar o admin seria inseguro. A escrita ficou restrita ao `MODO_LOCAL` |
+| HU06 / RF07 | Adiado para depois da Entrega 1 (era Must Have) | Decisão da equipe: sem login verificado no servidor e sem banco, publicar o admin seria inseguro. A escrita ficou restrita ao `MODO_LOCAL` |
 | HU07 / RF08 | Mantido, restrito ao modo local | Consequência do adiamento de HU06/RF07 |
 | HU09 / RF11 | Adiado (Should Have) | Nenhuma imagem cadastrada; faltam fotos com licença de uso e crédito |
 | Campo cidade na edição | Novo item de backlog | Hoje só o formulário de novo ponto tem o campo |
 
 ## 13. Gestão do projeto (Scrum)
 
-Este trecho registra apenas o que é verificável no repositório. O restante está como
+Prioridades, fases e módulos seguem o documento oficial da Entrega 1
+(`Documentacao_Descubra_Piaui-v3`). A coluna "Situação no código" foi verificada neste
+repositório. Itens que não constam nem do documento nem do repositório estão como
 **[CONFIRMAR]**.
 
 ### Backlog priorizado (MoSCoW)
 
-Somente HU09 foi informada como **Should Have**. As demais classificações abaixo são uma
-proposta baseada no escopo do MVP e precisam ser confirmadas.
+| Prioridade | Histórias | Situação no código |
+|---|---|---|
+| Must Have | HU01, HU02, HU03, HU04, HU05, HU06, HU07 | HU01–HU05 atendidas; HU07 parcial; **HU06 não atendida** |
+| Should Have | HU08, HU09, HU10 | HU08 e HU10 atendidas; HU09 adiada |
 
-| Prioridade | Itens |
-|---|---|
-| Must Have | HU01, HU02, HU03, HU04, HU05, HU10; RF01–RF06; RNF01–RNF06 **[CONFIRMAR]** |
-| Should Have | HU09 / RF11 (informado); HU07, HU08, RF08–RF10 **[CONFIRMAR]** |
-| Could Have | HU06 / RF07 **[CONFIRMAR]** |
-| Won't Have (nesta entrega) | **[CONFIRMAR]** |
+O documento classifica as histórias; os RF e RNF seguem a prioridade das histórias a que estão
+ligados. Um item **Must Have** ficou fora da entrega: o login (HU06/RF07), adiado por decisão da
+equipe e mitigado pelo `MODO_LOCAL` (ver o backlog revisado na seção 12).
 
 ### Cronograma da Entrega 1
 
-| Fase | Período | Conteúdo |
-|---|---|---|
-| 1 | **[CONFIRMAR]** | **[CONFIRMAR]** |
-| 2 | **[CONFIRMAR]** | **[CONFIRMAR]** |
-| 3 | **[CONFIRMAR]** | **[CONFIRMAR]** |
-| 4 | **[CONFIRMAR]** | **[CONFIRMAR]** |
-| 5 | **[CONFIRMAR]** | **[CONFIRMAR]** |
+| Fase | Período | Conteúdo planejado | Situação no código |
+|---|---|---|---|
+| 1. Levantamento e Arquitetura | Semana 1 | Documento de Visão, Backlog, SRS, esquema `TouristPoint` e ambiente Next.js | Esquema em `types/index.ts` e projeto Next.js presentes; Visão, Backlog e SRS estão no documento da entrega, fora do repositório |
+| 2. Core Backend e Integrações | Semana 2 | Endpoints `/api/points`, geocodificação com fallback e parser de URLs do Google Drive | Endpoints e geocodificação presentes. Não há parser de URLs: `lib/driveUtils.ts` recebe apenas o ID do arquivo |
+| 3. Frontend Público, Mapa e Busca | Semana 3 | Leaflet com MarkerCluster, Sidebar interativa, popups e responsividade | Presentes (`components/Map.tsx`, `components/Sidebar.tsx`, `lib/popupContent.ts`) |
+| 4. Painel Admin e Carga de Dados | Semana 4 | Autenticação Firebase, tela `/admin`, cadastro de pontos e testes integrados | Admin, cadastro (121 pontos) e testes presentes; autenticação não ativa |
+| 5. Homologação e Evolução | Semana 5+ | Correção de bugs, documentação final e funcionalidades avançadas | Correções, testes e documentação de 01/12/2026; funcionalidades avançadas na seção 11 |
 
-Sprints, papéis (Product Owner, Scrum Master, time) e cerimônias: **[CONFIRMAR]**.
+As datas de início de cada semana não constam do repositório.
+
+### Módulos da WBS
+
+| Módulo | Conteúdo no repositório |
+|---|---|
+| A. Infraestrutura | `package.json`, configurações (`next.config.ts`, `tsconfig.json`, `eslint.config.mjs`), `.env.example`, `.gitignore` |
+| B. Backend e Serviços | `app/api/points/route.ts`, `lib/geocode.ts`, `lib/nominatimThrottle.ts`, `lib/validatePoint.ts`, `lib/localMode.ts`, `lib/pointsServer.ts`, `lib/driveUtils.ts` |
+| C. Interface Pública e Mapa | `app/page.tsx`, `app/mapa/`, `components/`, `lib/filterPoints.ts`, `lib/popupContent.ts`, `lib/formatAddress.ts`, `lib/escapeHtml.ts` |
+| D. Painel Admin | `app/admin/`, `lib/firebase.ts` |
+| E. Testes | `tests/`, `vitest.config.mts`, `docs/plano-de-testes.md`, `docs/relatorio-de-testes.md` |
+
+### Equipe e cerimônias
+
+- Papéis (Product Owner, Scrum Master, time): **[CONFIRMAR]**
+- Sprints realizadas: **[CONFIRMAR]**
+- Cerimônias realizadas: **[CONFIRMAR]**
 
 ### Entregas registradas no Git
 
