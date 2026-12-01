@@ -434,6 +434,13 @@ As datas de início de cada semana não constam do repositório.
 
 ### Equipe e cerimônias
 
+Integrantes:
+
+- João Lucas Martins Silva Carvalho
+- João Gabriel Silva Rabelo
+- Vitor Daniel Alves Mousinho
+- João Tiago Lima Carvalho
+
 - Papéis (Product Owner, Scrum Master, time): **[CONFIRMAR]**
 - Sprints realizadas: **[CONFIRMAR]**
 - Cerimônias realizadas: **[CONFIRMAR]**
