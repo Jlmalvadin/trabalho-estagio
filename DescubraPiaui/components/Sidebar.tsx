@@ -46,7 +46,7 @@ export default function Sidebar({
   }, [points]);
 
   return (
-    <div className="h-full flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="h-full flex flex-col overflow-y-auto [&>*]:shrink-0 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       {/* Header com gradiente */}
       <div className="p-2 md:p-4 bg-gradient-to-r from-blue-600 to-green-600 text-white shadow-lg">
         <h2 className="text-base md:text-xl font-bold md:mb-1 flex items-center gap-2">
@@ -57,7 +57,7 @@ export default function Sidebar({
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0 18c4.411 0 8-3.589 8-8s-3.589-8-8-8-8 3.589-8 8 3.589 8 8 8zm0-16c-3.309 0-6 2.691-6 6s2.691 6 6 6 6-2.691 6-6-2.691-6-6-6zm0 10c-2.206 0-4-1.794-4-4s1.794-4 4-4 4 1.794 4 4-1.794 4-4 4z"/></svg>
           {scope === 'teresina' ? 'Capital do Piauí' : 'Pontos turísticos pelo estado'}
         </p>
-        <div className="mt-3 hidden md:flex gap-2 text-xs">
+        <div className="sidebar-extra mt-3 hidden md:flex gap-2 text-xs">
           <div className="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
             <span className="font-semibold">{points.length}</span> locais
           </div>
@@ -174,7 +174,7 @@ export default function Sidebar({
       </div>
 
       {/* Lista de Pontos */}
-      <div className="flex-1 min-h-0 overflow-y-auto p-2 md:p-3">
+      <div className="flex-1 shrink! min-h-0 md:min-h-64 md:shrink-0! overflow-y-auto p-2 md:p-3">
         {filteredPoints.length === 0 ? (
           <div className="text-center py-12 text-gray-500">
             <div className="text-6xl mb-4">😔</div>
@@ -252,7 +252,7 @@ export default function Sidebar({
       </div>
 
       {/* Footer com estatísticas */}
-      <div className="hidden md:block p-4 bg-gray-800 dark:bg-gray-900 text-white text-center text-sm">
+      <div className="sidebar-extra hidden md:block p-4 bg-gray-800 dark:bg-gray-900 text-white text-center text-sm">
         <p className="mb-1 opacity-80">
           {scope === 'teresina' ? 'Descubra Piauí • Teresina' : 'Descubra Piauí • Explore o estado'}
         </p>
