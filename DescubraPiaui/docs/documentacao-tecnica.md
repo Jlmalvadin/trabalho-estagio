@@ -8,7 +8,7 @@ Aplicação web que mostra pontos turísticos do Piauí em um mapa. O MVP tem du
 
 - **Pública, somente leitura:** página inicial (`/`) e mapa (`/mapa`) com abas, lista, busca,
   filtro por categoria e popup.
-- **Administrativa, apenas local:** `/admin`, para listar, criar e editar pontos. Só existe
+- **Administrativa, apenas local:** `/admin`, para listar, criar, editar e excluir pontos. Só existe
   quando `MODO_LOCAL=true`.
 
 Os dados ficam em `data/points.json`: 121 pontos, sendo 95 publicados (29 em Teresina e 66 no
@@ -24,6 +24,7 @@ flowchart LR
     Sidebar["Sidebar.tsx"]
     Map["Map.tsx (Leaflet)"]
     Forms["Admin: novo e editar"]
+    Excluir["Admin: botão Excluir"]
   end
 
   subgraph Servidor["Servidor Next.js"]
@@ -45,6 +46,7 @@ flowchart LR
   Mapa --> Map
   Mapa -- "GET" --> API
   Forms -- "GET, POST, PUT" --> API
+  Excluir -- "DELETE" --> API
   API --> Modo
   API --> Valida
   API --> Geo
@@ -75,6 +77,7 @@ trabalho-estagio/
     │   │   ├── login/          tela de login (Firebase)
     │   │   ├── dashboard/      totais por categoria
     │   │   └── points/         lista, new/ e [id]/edit/
+    │   │       └── DeletePointButton.tsx  botão Excluir com confirmação
     │   └── api/points/route.ts API (GET, POST, PUT, DELETE)
     ├── components/
     │   ├── Map.tsx             mapa, marcadores e agrupamento
@@ -82,10 +85,12 @@ trabalho-estagio/
     ├── lib/
     │   ├── filterPoints.ts     busca e filtro por categoria
     │   ├── popupContent.ts     HTML do popup
+    │   ├── formatAddress.ts    endereço completo exibido no popup
     │   ├── escapeHtml.ts       escape contra XSS
     │   ├── validatePoint.ts    validação da API
     │   ├── localMode.ts        leitura de MODO_LOCAL
     │   ├── geocode.ts          endereço para coordenadas
+    │   ├── nominatimThrottle.ts intervalo global entre chamadas ao Nominatim
     │   ├── pointsServer.ts     leitura dos dados no servidor
     │   ├── driveUtils.ts       URLs de imagens do Google Drive
     │   └── firebase.ts         inicialização do Firebase
@@ -147,7 +152,8 @@ sequenceDiagram
 
 1. O formulário envia JSON para a API.
 2. A API confere o modo local e valida os dados.
-3. Sem latitude e longitude, consulta o Nominatim (na ordem: endereço, CEP, bairro). Na
+3. Sem latitude e longitude, consulta o Nominatim (na ordem: endereço, CEP, bairro), com no
+   mínimo 1100 ms entre o início de quaisquer duas requisições do processo. Na
    edição, a consulta só ocorre se o endereço for enviado e o ponto estiver sem coordenadas.
 4. Regrava `data/points.json`.
 
@@ -162,7 +168,7 @@ sequenceDiagram
 | `/admin` | Redireciona para o dashboard | 404 |
 | `/admin/login` | Login Firebase (não configurado) | 404 |
 | `/admin/dashboard` | Totais | 404 |
-| `/admin/points` | Lista | 404 |
+| `/admin/points` | Lista com Editar e Excluir (pede confirmação) | 404 |
 | `/admin/points/new` | Novo ponto | 404 |
 | `/admin/points/[id]/edit` | Edição | 404 |
 
@@ -278,17 +284,16 @@ alterar os dados. Por isso, `npm run dev` aceita conexões só do próprio compu
 2. **Rascunhos sem coordenadas:** 25 dos 26 rascunhos não têm localização. O outro é um ponto
    cuja existência não foi confirmada.
 3. **Sem fotos:** nenhum ponto tem imagem cadastrada.
-4. **Sem botão de excluir:** a exclusão só existe na API.
-5. **JSON não funciona em hospedagem somente leitura:** o site publicado lê os dados, mas a
+4. **JSON não funciona em hospedagem somente leitura:** o site publicado lê os dados, mas a
    gravação exige disco gravável. Para atualizar o conteúdo, edite localmente, faça commit e
    publique novamente.
-6. **Sem CI:** build, lint e testes são executados manualmente.
-7. Login Firebase não configurado; o admin não pede senha.
-8. O formulário de novo ponto não tem campo de cidade, então o ponto entra como de Teresina.
-9. Telefones, horários, descrições e parte das coordenadas não foram confirmados.
-10. Salvar pelo admin muda as quebras de linha do arquivo JSON, gerando um diff grande.
-11. `scripts/migrate-to-firestore.js` não funciona e está fora do lint.
-12. O site publicado, outros navegadores e celulares reais ainda não foram testados.
+5. **Sem CI:** build, lint e testes são executados manualmente.
+6. Login Firebase não configurado; o admin não pede senha.
+7. A tela de **editar** ainda não tem o campo cidade; só o formulário de novo ponto tem.
+8. Telefones, horários, descrições e parte das coordenadas não foram confirmados.
+9. Salvar pelo admin muda as quebras de linha do arquivo JSON, gerando um diff grande.
+10. `scripts/migrate-to-firestore.js` não funciona e está fora do lint.
+11. O site publicado, outros navegadores e celulares reais ainda não foram testados.
 
 ## 10. Qualidade
 
@@ -298,7 +303,7 @@ npm run build
 npm test
 ```
 
-Veja o [plano de testes](plano-de-testes.md) e o [relatório de testes](relatorio-de-testes.md).
+São 123 testes automatizados (Vitest). Veja o [plano de testes](plano-de-testes.md) e o [relatório de testes](relatorio-de-testes.md).
 
 ## 11. Próximos passos
 
@@ -314,7 +319,7 @@ Nenhum destes itens está implementado. A ordem indica a prioridade sugerida.
 **Prioridade 2: administração**
 
 - Login verificado no servidor e banco de dados (por exemplo, Firestore).
-- Excluir pontos, escolher a cidade e definir coordenadas clicando no mapa.
+- Campo cidade na tela de editar e definição de coordenadas clicando no mapa.
 - Pré-visualização do ponto, envio de imagens e cópia de segurança dos dados.
 
 **Prioridade 3: experiência do visitante**
@@ -330,3 +335,98 @@ Nenhum destes itens está implementado. A ordem indica a prioridade sugerida.
 - Uma página por ponto, com metadados, `sitemap` e dados estruturados.
 - Versões em inglês e espanhol.
 - Monitoramento de erros e estatísticas de acesso, respeitando a privacidade.
+
+## 12. Rastreabilidade backlog × implementação
+
+Estado verificado no código do branch `backlog-ajustes` em 01/12/2026. Os casos de teste
+(CA, CM) estão no [plano de testes](plano-de-testes.md).
+
+### Histórias de usuário
+
+| ID | História | Estado | Evidência | Observação |
+|---|---|---|---|---|
+| HU01 | Mapa em Teresina | Atendido | `types/index.ts` (`TERESINA_CENTER`), `components/Map.tsx` | Aba "Teresina" e botão Centralizar |
+| HU02 | Clusters | Atendido | `components/Map.tsx` (`markerClusterGroup`) | |
+| HU03 | Busca por nome, bairro e categoria | Atendido | `lib/filterPoints.ts`, `components/Sidebar.tsx` | Busca também cidade, descrição e endereço |
+| HU04 | Clicar no marcador ou na lista abre popup | Atendido | `components/Map.tsx` (`selectionRequest`, `zoomToShowLayer`) | |
+| HU05 | "Como chegar" | Atendido | `lib/popupContent.ts` (link `maps/dir`) | |
+| HU06 | Login Firebase | **Não atendido** | `app/admin/login/page.tsx`, `lib/firebase.ts` | Adiada por decisão da equipe. Tela existe, sem credenciais e sem proteger o admin. Mitigação: `MODO_LOCAL` |
+| HU07 | Cadastrar, editar e excluir | Parcial | `app/admin/points/new/page.tsx`, `app/admin/points/[id]/edit/page.tsx`, `app/admin/points/DeletePointButton.tsx`, `app/api/points/route.ts` | Funciona apenas no modo local; a edição não tem o campo cidade |
+| HU08 | Geocodificação automática | Atendido | `lib/geocode.ts`, `app/api/points/route.ts` | Usada ao criar ou editar sem coordenadas |
+| HU09 | Imagens do Google Drive | **Não atendido (adiado)** | `lib/driveUtils.ts`, `lib/popupContent.ts` | Should Have. O código exibe imagens, mas nenhum ponto tem `imageIds` |
+| HU10 | Responsivo | Atendido | `app/mapa/page.tsx`, `components/Sidebar.tsx`, `app/globals.css` | Verificado em simulação (375 e 508 px), não em aparelho real |
+
+### Requisitos funcionais
+
+| ID | Requisito | Estado | Evidência | Observação |
+|---|---|---|---|---|
+| RF01 | Mapa Leaflet | Atendido | `components/Map.tsx` | Leaflet direto; `react-leaflet` instalado e não usado |
+| RF02 | Cluster | Atendido | `components/Map.tsx` | |
+| RF03 | Lista lateral sincronizada | Atendido | `app/mapa/page.tsx` (`filteredPoints` comum à lista e ao mapa) | |
+| RF04 | Busca e filtro | Atendido | `lib/filterPoints.ts` | |
+| RF05 | Popup | Atendido | `lib/popupContent.ts`, `lib/formatAddress.ts`, `lib/escapeHtml.ts` | Com endereço completo e escape contra XSS |
+| RF06 | Rota no Google Maps | Atendido | `lib/popupContent.ts` | |
+| RF07 | Autenticação do admin | **Não atendido** | `app/admin/layout.tsx`, `lib/localMode.ts` | Adiada por decisão da equipe; mitigada pelo `MODO_LOCAL` (admin 404 e escrita 403 fora da máquina local) |
+| RF08 | CRUD | Parcial | `app/api/points/route.ts`, telas do admin | Completo no modo local; desativado no site publicado |
+| RF09 | Publicação | Atendido | `app/api/points/route.ts` (filtro `published`), campo "Publicado" no admin | Rascunhos só aparecem no modo local |
+| RF10 | Geocodificação com fallback | Atendido | `lib/geocode.ts` | Endereço, CEP e bairro |
+| RF11 | Imagens do Drive | **Não atendido (adiado)** | `lib/driveUtils.ts` | Suporte no código, sem imagens cadastradas |
+
+### Requisitos não funcionais
+
+| ID | Requisito | Estado | Evidência | Observação |
+|---|---|---|---|---|
+| RNF01 | Até 1 requisição/s ao Nominatim | Atendido | `lib/nominatimThrottle.ts` | 1100 ms globais por processo do servidor |
+| RNF02 | Responsivo | Atendido | ver HU10 | Falta teste em aparelho real |
+| RNF03 | Mapa sem SSR | Atendido | `app/mapa/page.tsx` (`dynamic`, `ssr: false`) | |
+| RNF04 | Chaves em variáveis de ambiente | Atendido | `lib/firebase.ts`, `lib/geocode.ts`, `.env.example`, `.gitignore` | |
+| RNF05 | TypeScript estrito | Atendido | `tsconfig.json` (`"strict": true`) | O script de migração antigo é JavaScript |
+| RNF06 | Persistência em JSON | Atendido | `data/points.json`, `app/api/points/route.ts` | Gravação exige disco gravável |
+
+### Backlog revisado
+
+| Item | Situação | Motivo do desvio |
+|---|---|---|
+| HU06 / RF07 | Adiado para depois da Entrega 1 | Decisão da equipe: sem login verificado no servidor e sem banco, publicar o admin seria inseguro. A escrita ficou restrita ao `MODO_LOCAL` |
+| HU07 / RF08 | Mantido, restrito ao modo local | Consequência do adiamento de HU06/RF07 |
+| HU09 / RF11 | Adiado (Should Have) | Nenhuma imagem cadastrada; faltam fotos com licença de uso e crédito |
+| Campo cidade na edição | Novo item de backlog | Hoje só o formulário de novo ponto tem o campo |
+
+## 13. Gestão do projeto (Scrum)
+
+Este trecho registra apenas o que é verificável no repositório. O restante está como
+**[CONFIRMAR]**.
+
+### Backlog priorizado (MoSCoW)
+
+Somente HU09 foi informada como **Should Have**. As demais classificações abaixo são uma
+proposta baseada no escopo do MVP e precisam ser confirmadas.
+
+| Prioridade | Itens |
+|---|---|
+| Must Have | HU01, HU02, HU03, HU04, HU05, HU10; RF01–RF06; RNF01–RNF06 **[CONFIRMAR]** |
+| Should Have | HU09 / RF11 (informado); HU07, HU08, RF08–RF10 **[CONFIRMAR]** |
+| Could Have | HU06 / RF07 **[CONFIRMAR]** |
+| Won't Have (nesta entrega) | **[CONFIRMAR]** |
+
+### Cronograma da Entrega 1
+
+| Fase | Período | Conteúdo |
+|---|---|---|
+| 1 | **[CONFIRMAR]** | **[CONFIRMAR]** |
+| 2 | **[CONFIRMAR]** | **[CONFIRMAR]** |
+| 3 | **[CONFIRMAR]** | **[CONFIRMAR]** |
+| 4 | **[CONFIRMAR]** | **[CONFIRMAR]** |
+| 5 | **[CONFIRMAR]** | **[CONFIRMAR]** |
+
+Sprints, papéis (Product Owner, Scrum Master, time) e cerimônias: **[CONFIRMAR]**.
+
+### Entregas registradas no Git
+
+| Data | Commits | Entregas |
+|---|---|---|
+| 27/09/2026 | 2 | Criação do repositório e primeiro envio do projeto |
+| 27/10/2026 | 1 | README na raiz |
+| 01/12/2026 | 33 no `main` (4 deles de merge) e 3 em `backlog-ajustes` | Ampliação dos pontos; estabilização (build, filtros no mapa, popup, segurança, `MODO_LOCAL`, lint, celular); testes automatizados; documentação; limpeza de documentos; botão Excluir, campo cidade, endereço no popup e intervalo global do Nominatim |
+
+O trabalho anterior ao primeiro envio não aparece no histórico do Git.
