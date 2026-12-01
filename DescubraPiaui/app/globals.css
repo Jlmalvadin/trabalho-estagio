@@ -245,3 +245,10 @@
     display: none !important;
   }
 }
+
+/* Computador com pouca altura: sobra espaço para a lista lateral */
+@media (min-width: 768px) and (max-height: 800px) {
+  .sidebar-extra {
+    display: none !important;
+  }
+}

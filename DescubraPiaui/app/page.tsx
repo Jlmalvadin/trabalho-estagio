@@ -108,8 +108,8 @@ export default function Home() {
               <div className="text-5xl text-blue-500 mb-4">🗺️</div>
               <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Mapa Interativo</h3>
               <p className="text-gray-700 dark:text-gray-300">
-                Navegue por um mapa completo com todos os pontos turísticos do Piauí,
-                com localização precisa e informações detalhadas.
+                Navegue pelo mapa com pontos turísticos selecionados do Piauí
+                e veja informações sobre cada um deles.
               </p>
             </div>
 
