@@ -94,12 +94,10 @@ trabalho-estagio/
     ├── tests/                  testes automatizados (Vitest)
     ├── docs/                   documentação
     ├── scripts/                script de migração antigo (não funcional)
-    └── public/                 arquivos estáticos
+    ├── public/                 arquivos estáticos
+    ├── CHANGELOG.md            histórico de mudanças
+    └── FIREBASE.md             situação e configuração do login
 ```
-
-Os arquivos `README.md`, `GUIDE.md`, `FIREBASE.md`, `MELHORIAS.md`, `CHANGELOG.md` e
-`PROJECT_SUMMARY.md` dentro de `DescubraPiaui/` são anteriores à estabilização e podem estar
-desatualizados.
 
 ## 4. Tecnologias
 
@@ -249,17 +247,17 @@ Erros:
 
 ## 7. Decisões de design
 
-Os motivos abaixo se baseiam no código e nos documentos do projeto. A equipe deve confirmar se
-refletem o que foi discutido.
+Os motivos devem ser confirmados pela equipe. Na coluna de alternativas, só aparece sem marca
+o que o código permite justificar; o restante está como **[CONFIRMAR]**.
 
 | Decisão | Motivo | Alternativa descartada |
 |---|---|---|
-| Dados em arquivo JSON | Simples para o MVP, sem servidor de banco; o arquivo é versionado junto com o código | Banco de dados (Firestore, citado como melhoria futura) |
-| Leaflet com imagens do OpenStreetMap | Biblioteca aberta, usada sem chave de API, com agrupamento de marcadores | Mapbox (citado como opção futura) |
-| Nominatim para geocodificação | Gratuito e baseado no OpenStreetMap; usado só na escrita | Google Maps Geocoding e Mapbox Geocoding (pagos) |
-| `MODO_LOCAL` | O MVP não tem login nem banco de dados; assim, a escrita fica restrita à máquina local | Admin publicado com autenticação no servidor e banco de dados |
-| Filtro no navegador | Lista e marcadores usam o mesmo resultado, sem nova chamada à API | Consultar a API a cada filtro |
-| Popup em HTML com escape | O Leaflet recebe texto HTML; todo dado é escapado antes | Inserir os dados sem tratamento (causava risco de XSS) |
+| Dados em arquivo JSON | Simples para o MVP, sem servidor de banco; o arquivo é versionado junto com o código | Firestore: `lib/firebase.ts` o inicializa, mas as telas e a API não o usam |
+| Leaflet com imagens do OpenStreetMap | Biblioteca aberta, usada sem chave de API, com agrupamento de marcadores | Outro provedor de mapas, como o Mapbox **[CONFIRMAR]** |
+| Nominatim para geocodificação | Baseado no OpenStreetMap e usado sem chave de API, só na escrita | Serviço pago, como Google Maps ou Mapbox Geocoding **[CONFIRMAR]** |
+| `MODO_LOCAL` | O MVP não tem login nem banco de dados; assim, a escrita fica restrita à máquina local | Admin protegido só pela tela de login: ela existe, mas o admin e a API não verificam a sessão |
+| Filtro no navegador | Lista e marcadores usam o mesmo resultado, sem nova chamada à API | Filtrar pela API: ela aceita `q` e `category`, mas o mapa não os usa |
+| Popup em HTML com escape | O Leaflet recebe texto HTML; todo dado é escapado antes | Inserir os dados sem tratamento: era a versão anterior, com risco de XSS |
 
 **Como o `MODO_LOCAL` protege:** apenas o valor exato `true` libera a escrita. Sem a variável,
 o padrão é somente leitura. Ela não é um login: quem alcançar um servidor em modo local pode
@@ -301,3 +299,34 @@ npm test
 ```
 
 Veja o [plano de testes](plano-de-testes.md) e o [relatório de testes](relatorio-de-testes.md).
+
+## 11. Próximos passos
+
+Nenhum destes itens está implementado. A ordem indica a prioridade sugerida.
+
+**Prioridade 1: consolidar o MVP**
+
+- Confirmar telefones, horários e localizações; completar os rascunhos.
+- Incluir fotos com licença de uso e crédito, com visualização ampliada e várias fotos por ponto.
+- Configurar CI para executar build, lint e testes.
+- Testar o site publicado em celulares reais e em outros navegadores.
+
+**Prioridade 2: administração**
+
+- Login verificado no servidor e banco de dados (por exemplo, Firestore).
+- Excluir pontos, escolher a cidade e definir coordenadas clicando no mapa.
+- Pré-visualização do ponto, envio de imagens e cópia de segurança dos dados.
+
+**Prioridade 3: experiência do visitante**
+
+- Compartilhar o link de um ponto específico e salvar favoritos.
+- Mostrar a localização do usuário e a distância até cada ponto.
+- Busca que ignore acentos e sugira resultados.
+- Informações de acessibilidade dos locais.
+- Uso sem internet e instalação como aplicativo (PWA).
+
+**Prioridade 4: alcance**
+
+- Uma página por ponto, com metadados, `sitemap` e dados estruturados.
+- Versões em inglês e espanhol.
+- Monitoramento de erros e estatísticas de acesso, respeitando a privacidade.
