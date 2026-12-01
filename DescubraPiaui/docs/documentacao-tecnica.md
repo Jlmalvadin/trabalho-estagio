@@ -444,7 +444,7 @@ Não houve papéis formais (Product Owner, Scrum Master): todos colaboraram de f
 João Lucas Martins Silva Carvalho conduziu a maior parte do desenvolvimento; João Gabriel Silva
 Rabelo, Vitor Daniel Alves Mousinho e João Tiago Lima Carvalho revisaram e ajustaram o trabalho.
 
-A equipe fez reuniões online de alinhamento e revisão. Datas e frequência: **[CONFIRMAR]**.
+A equipe fez reuniões de alinhamento e revisão, presenciais e online (Discord), durante o período do projeto; datas e quantidade não foram registradas.
 
 ### Processo: Scrum adaptado
 
@@ -453,17 +453,17 @@ A equipe fez reuniões online de alinhamento e revisão. Datas e frequência: **
 | Backlog priorizado | Sim | Histórias classificadas por MoSCoW (ver acima) |
 | Histórias de usuário | Sim | HU01 a HU10, ligadas a RF e RNF |
 | Cronograma em fases | Sim | 5 fases da Entrega 1 |
-| Reuniões de alinhamento e revisão | Sim | Online |
+| Reuniões de alinhamento e revisão | Sim | Presenciais e online (Discord) |
 | Entregas incrementais | Sim | Agrupadas por data a partir do `git log` (tabela abaixo) |
 | Sprints de duração fixa | Não formalmente | — |
 | Papéis definidos (Product Owner, Scrum Master) | Não formalmente | Colaboração horizontal |
-| Cerimônias (planning, daily, review, retrospectiva) | Não formalmente | Substituídas pelas reuniões online |
+| Cerimônias (planning, daily, review, retrospectiva) | Não formalmente | Substituídas pelas reuniões de alinhamento e revisão |
 
 ### Entregas por fase
 
 | Fase | Data | Registro no Git |
 |---|---|---|
-| Fases 1 a 4 (código-base da Entrega 1) | **[CONFIRMAR]** | Não há commits separados por fase: o código-base chegou ao repositório em um único envio |
+| Fases 1 a 4 (código-base da Entrega 1) | Datas não registradas | Não há commits separados por fase: o código-base chegou ao repositório em um único envio |
 | Criação do repositório e envio do código-base | 27/09/2026 | "Initial commit" e "Add files via upload" |
 | README na raiz | 27/10/2026 | "Revise README for 'Descubra Piauí' project" |
 | Fase final: estabilização, testes e documentação | 01/12/2026 | Ver `git log` |
@@ -484,7 +484,7 @@ commit a commit no histórico.
   código. As revisões e ajustes dos demais ampliaram o conhecimento compartilhado; distribuir
   também a implementação reduziria a dependência de uma só pessoa.
 - **Processo sem sprints e cerimônias formais:** o acompanhamento foi feito pelas fases e pelas
-  reuniões online, e estas lições foram reunidas ao fim da Entrega 1.
+  reuniões presenciais e online, e estas lições foram reunidas ao fim da Entrega 1.
 
 **Próximo passo:** na evolução do projeto, definir papéis (Product Owner, Scrum Master e
 desenvolvedores) e trabalhar em sprints de duração fixa, com planning, review e retrospectiva.
