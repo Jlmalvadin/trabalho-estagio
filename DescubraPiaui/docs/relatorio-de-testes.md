@@ -13,7 +13,7 @@
 |---|---|---|
 | CA-01 a CA-11 | Claude Code (assistente de IA) | `npm test` |
 | CM-01 a CM-10 | Claude Code (assistente de IA), a pedido da equipe | Script no Chrome, em quadros com o tamanho indicado, com conferência visual em parte dos casos |
-| CM-11 a CM-14 | Integrante da equipe: **[CONFIRMAR nome]** | Manual, no navegador |
+| CM-11 a CM-14 | João Lucas Martins Silva Carvalho (01/12/2026) | Manual, no navegador, com o servidor local e `MODO_LOCAL=true` |
 
 CM-01 a CM-10 foram executados **antes** dos itens do branch `backlog-ajustes` (exclusão,
 cidade, endereço no popup e intervalo do Nominatim). O popup mudou desde então e é coberto
@@ -25,7 +25,7 @@ por CM-11. O celular foi **simulado**, não testado em aparelho real.
 |---|---|---|---|
 | Casos automatizados (CA) | 11 (123 testes) | 11 (123 testes) | 0 |
 | Casos manuais CM-01 a CM-10 | 10 | 10 | 0 |
-| Casos manuais CM-11 a CM-14 | 4 | **[CONFIRMAR]** | **[CONFIRMAR]** |
+| Casos manuais CM-11 a CM-14 | 4 | 4 | 0 |
 | `npm run build` | 1 | 1 | 0 |
 | `npm run lint` | 1 | 1 | 0 |
 
@@ -80,13 +80,12 @@ arquivo `popup.test.ts` tinha naquele momento falharam. O código foi restaurado
 | CM-08 | HU07, RF08, RF09 | `/admin` abriu o dashboard (121 pontos); envio vazio bloqueado; só latitude: "Informe latitude e longitude juntas."; criação (122 linhas) e edição concluídas; dados restaurados depois | Passou | [PRINT] |
 | CM-09 | RC02 | Telas do admin: 404; POST, PUT, DELETE e `?all=true`: 403; `/api/points` e `/mapa`: 200 | Passou | [PRINT] |
 | CM-10 | HU10, RNF02 | Sem rolagem horizontal; lista 169 px e mapa 280 px; aba Piauí 66; filtro 3; busca 4; popup dentro do mapa; "Como chegar" visível após rolar | Passou | [PRINT] |
-| CM-11 | RF05 | Popup com endereço, executado pelo integrante da equipe | **[CONFIRMAR]** | [PRINT] |
-| CM-12 | HU10, RNF02 | Layout em 508 px, executado pelo integrante da equipe | **[CONFIRMAR]** | [PRINT] |
-| CM-13 | HU07, RF08, RF03 | Cadastro de ponto com cidade no admin local, executado pelo integrante da equipe | **[CONFIRMAR]** | [PRINT] |
-| CM-14 | HU07, RF08 | Exclusão no admin local, executada pelo integrante da equipe | **[CONFIRMAR]** | [PRINT] |
+| CM-11 | RF05 | Popup do Parque da Cidadania exibiu "Endereço: Av. Frei Serafim, Cabral, Teresina - PI". Executor: João Lucas Martins Silva Carvalho, 01/12/2026; navegador, servidor local, `MODO_LOCAL=true` | Passou | [PRINT] |
+| CM-12 | HU10, RNF02 | Em 508 px (modo celular das ferramentas do navegador): lista acima, mapa abaixo e popup sem cortar. Executor: João Lucas Martins Silva Carvalho, 01/12/2026; navegador, servidor local, `MODO_LOCAL=true` | Passou | [PRINT] |
+| CM-13 | HU07, RF08, RF03 | Cadastro de ponto com o campo cidade, a partir de `/admin/dashboard`. Executor: João Lucas Martins Silva Carvalho, 01/12/2026; navegador, servidor local, `MODO_LOCAL=true` | Passou | [PRINT] |
+| CM-14 | HU07, RF08 | Exclusão de ponto com o botão Excluir na lista do admin. Executor: João Lucas Martins Silva Carvalho, 01/12/2026; navegador, servidor local, `MODO_LOCAL=true` | Passou | [PRINT] |
 
-Para CM-11 a CM-14, preencha o resultado obtido e a situação. Depois de CM-13 e CM-14,
-restaure os dados com `git checkout -- data/points.json`.
+Depois de CM-13 e CM-14, os dados foram restaurados com `git checkout -- data/points.json`.
 
 ## 4. Requisitos sem teste
 
@@ -109,8 +108,8 @@ restaure os dados com `git checkout -- data/points.json`.
 
 ## 6. Conclusões
 
-Os 11 casos automatizados (123 testes) e os casos manuais CM-01 a CM-10 passaram no ambiente
-local. O resultado de CM-11 a CM-14 depende do registro do integrante da equipe.
+Os 11 casos automatizados (123 testes) e os 14 casos manuais (CM-01 a CM-14) passaram no
+ambiente local.
 
 Dentro do escopo testado, os requisitos atendidos estão cobertos. HU06/RF07 e HU09/RF11 ficam
 fora por decisão de escopo (ver o backlog revisado na

@@ -91,5 +91,12 @@ São 123 testes automatizados; eles não usam a rede e não alteram `data/points
 
 ## Créditos
 
-Equipe Descubra Piauí. Mapa © colaboradores do
+Equipe Descubra Piauí:
+
+- João Lucas Martins Silva Carvalho
+- João Gabriel Silva Rabelo
+- Vitor Daniel Alves Mousinho
+- João Tiago Lima Carvalho
+
+Mapa © colaboradores do
 [OpenStreetMap](https://www.openstreetmap.org/copyright).
