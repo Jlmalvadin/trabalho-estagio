@@ -81,6 +81,11 @@ describe('API com MODO_LOCAL ligado', () => {
     expect(geocodeAddress).not.toHaveBeenCalled();
   });
 
+  it('POST grava a cidade informada', async () => {
+    await api.POST(request('POST', '', { ...newPoint, city: 'Parnaíba' }));
+    expect(stored().at(-1)).toMatchObject({ city: 'Parnaíba' });
+  });
+
   it('POST sem coordenadas usa a geocodificação', async () => {
     vi.mocked(geocodeAddress).mockResolvedValue({ lat: -4, lng: -41 });
     const { title, description, category, address } = newPoint;

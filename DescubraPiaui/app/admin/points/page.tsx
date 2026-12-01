@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getPoints } from '@/lib/pointsServer';
 import { TouristPoint } from '@/types';
+import DeletePointButton from './DeletePointButton';
 
 // Lê o JSON a cada requisição, para não exibir dados congelados no build
 export const dynamic = 'force-dynamic';
@@ -66,8 +67,7 @@ export default async function AdminPointsPage() {
                     <Link href={`/admin/points/${p.id}/edit`} className="text-blue-600 hover:text-blue-900 mr-4">
                       Editar
                     </Link>
-                    {/* Botão de Excluir - Implementação via API no lado do cliente seria necessária */}
-                    {/* <button className="text-red-600 hover:text-red-900">Excluir</button> */}
+                    <DeletePointButton id={p.id} title={p.title} />
                   </td>
                 </tr>
               ))

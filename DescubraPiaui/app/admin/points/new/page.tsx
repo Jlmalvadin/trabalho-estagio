@@ -27,6 +27,7 @@ export default function NewPointPage() {
     category: '',
     address: '',
     neighborhood: '',
+    city: '', // Vazio = Teresina
     cep: '', // Inicializado como string vazia para o formulário
     latitude: '', // Inicializado como string vazia para o formulário
     longitude: '', // Inicializado como string vazia para o formulário
@@ -57,6 +58,7 @@ export default function NewPointPage() {
       // Transforma os dados do formulário para o formato esperado por TouristPoint
       const dataToCreate: Partial<TouristPoint> = {
         ...form, // Copia as propriedades que são compatíveis diretamente
+        city: form.city?.trim() || undefined, // sem cidade, o ponto é de Teresina
         imageIds: form.imageIds.split(',').map((s: string) => s.trim()).filter(Boolean), // Converte string para array de strings, garantindo tipagem de 's'
         // Converte latitude/longitude para number; campo vazio fica de fora (geocodificação)
         latitude: form.latitude === '' || form.latitude === undefined ? undefined : Number(form.latitude),
@@ -138,6 +140,11 @@ export default function NewPointPage() {
           <div>
             <label htmlFor="neighborhood" className="block text-sm font-medium text-gray-700">Bairro</label>
             <input name="neighborhood" id="neighborhood" placeholder="Bairro" value={form.neighborhood || ''} onChange={handleChange} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+          </div>
+
+          <div>
+            <label htmlFor="city" className="block text-sm font-medium text-gray-700">Cidade</label>
+            <input name="city" id="city" placeholder="Deixe em branco para Teresina" value={form.city || ''} onChange={handleChange} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
           </div>
 
           <div>
