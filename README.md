@@ -98,5 +98,10 @@ Equipe Descubra Piauí:
 - Vitor Daniel Alves Mousinho
 - João Tiago Lima Carvalho
 
+O projeto seguiu um **Scrum adaptado**, sem papéis formais: João Lucas Martins Silva Carvalho
+conduziu a maior parte do desenvolvimento, e os demais integrantes revisaram e ajustaram o
+trabalho. Detalhes na [documentação técnica](DescubraPiaui/docs/documentacao-tecnica.md)
+(seção 13).
+
 Mapa © colaboradores do
 [OpenStreetMap](https://www.openstreetmap.org/copyright).
