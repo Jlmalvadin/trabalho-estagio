@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import { createPoint } from '@/lib/pointsServer';
 import { useRouter } from 'next/navigation';
 import { TouristPoint, CATEGORIES } from '@/types';
 
@@ -59,12 +58,20 @@ export default function NewPointPage() {
       const dataToCreate: Partial<TouristPoint> = {
         ...form, // Copia as propriedades que são compatíveis diretamente
         imageIds: form.imageIds.split(',').map((s: string) => s.trim()).filter(Boolean), // Converte string para array de strings, garantindo tipagem de 's'
-        // Converte latitude/longitude de string para number, ou undefined se for string vazia
-        latitude: typeof form.latitude === 'string' && form.latitude !== '' ? parseFloat(form.latitude) : (form.latitude as number | undefined),
-        longitude: typeof form.longitude === 'string' && form.longitude !== '' ? parseFloat(form.longitude) : (form.longitude as number | undefined),
+        // Converte latitude/longitude para number; campo vazio fica de fora (geocodificação)
+        latitude: form.latitude === '' || form.latitude === undefined ? undefined : Number(form.latitude),
+        longitude: form.longitude === '' || form.longitude === undefined ? undefined : Number(form.longitude),
       };
 
-      await createPoint(dataToCreate);
+      const response = await fetch('/api/points', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dataToCreate),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.error || `Erro ${response.status}`);
+      }
       setSuccess('Ponto criado com sucesso!');
       setTimeout(() => {
         router.push('/admin/points');

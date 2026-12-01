@@ -1,6 +1,9 @@
 import { getPointsStats } from '@/lib/pointsServer';
 import Link from 'next/link';
 
+// Lê o JSON a cada requisição, para não exibir dados congelados no build
+export const dynamic = 'force-dynamic';
+
 export default async function AdminDashboardPage() {
   const stats = await getPointsStats();
 
