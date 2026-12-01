@@ -1,231 +1,63 @@
-# 🔥 Configuração do Firebase
+# Firebase — situação e configuração
 
-Este guia explica como configurar o Firebase para autenticação do painel administrativo.
+> ## Atenção
+>
+> - **O login não está ativo neste MVP.** Não há credenciais configuradas.
+> - **O login não protege o admin.** Mesmo configurado, as telas do admin e a API não conferem
+>   se há um usuário autenticado.
+> - **A proteção atual é o `MODO_LOCAL`:** sem `MODO_LOCAL=true`, o admin retorna 404 e a API
+>   recusa escrita e rascunhos (403). Nunca defina essa variável no site publicado.
+> - **O script `scripts/migrate-to-firestore.js` não funciona.** Não o utilize.
 
-## Passo 1: Criar Projeto no Firebase
+Este guia serve de apoio para uma implementação futura do login.
 
-1. Acesse https://console.firebase.google.com/
-2. Clique em **"Adicionar projeto"**
-3. Nome do projeto: `descubra-piaui` (ou outro nome)
-4. Aceite os termos e clique em **"Continuar"**
-5. (Opcional) Desabilite Google Analytics se não for usar
-6. Clique em **"Criar projeto"**
+## O que existe no código
 
-## Passo 2: Adicionar App Web
+| Item | Situação |
+|---|---|
+| `lib/firebase.ts` | Inicializa Authentication e Firestore no navegador |
+| `app/admin/login/page.tsx` | Formulário de e-mail e senha; em caso de sucesso, vai ao dashboard |
+| Verificação de sessão no admin e na API | Não existe |
+| Uso do Firestore | Não existe: os dados vêm de `data/points.json` |
 
-1. No painel do projeto, clique no ícone **"Web"** (`</>`)
-2. Apelido do app: `Mapa de Pontos Turísticos`
-3. **NÃO** marque "Configurar Firebase Hosting" (vamos usar Vercel)
-4. Clique em **"Registrar app"**
-5. **COPIE AS CREDENCIAIS** que aparecem:
+Sem as credenciais, abrir `/admin/login` gera o erro `auth/invalid-api-key`. No modo local,
+`/admin` vai direto ao dashboard, sem passar pelo login.
 
-```javascript
-const firebaseConfig = {
-  apiKey: "AIza...",
-  authDomain: "seu-projeto.firebaseapp.com",
-  projectId: "seu-projeto",
-  storageBucket: "seu-projeto.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abc123"
-};
-```
+## Configurar a tela de login (opcional, para desenvolvimento)
 
-## Passo 3: Configurar Variáveis de Ambiente
+Os passos abaixo não foram testados neste projeto. Os nomes dos menus do console do Firebase
+podem mudar.
 
-1. Crie o arquivo `.env.local` na raiz do projeto:
-   ```bash
-   cp .env.example .env.local
-   ```
+1. Em https://console.firebase.google.com/, crie um projeto.
+2. Adicione um aplicativo Web e copie as credenciais.
+3. Em **Authentication**, ative o método **E-mail/senha** e crie um usuário.
+4. Copie `.env.example` para `.env.local` e preencha:
 
-2. Cole suas credenciais:
    ```env
-   NEXT_PUBLIC_FIREBASE_API_KEY=AIza...
-   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=seu-projeto.firebaseapp.com
-   NEXT_PUBLIC_FIREBASE_PROJECT_ID=seu-projeto
-   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=seu-projeto.appspot.com
-   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
-   NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abc123
+   NEXT_PUBLIC_FIREBASE_API_KEY=
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+   NEXT_PUBLIC_FIREBASE_APP_ID=
    ```
 
-## Passo 4: Ativar Authentication
+5. Para usar o painel no seu computador, defina também `MODO_LOCAL=true`.
+6. Reinicie `npm run dev` e abra http://localhost:3000/admin/login.
 
-1. No painel do Firebase, vá em **"Authentication"** no menu lateral
-2. Clique em **"Começar"**
-3. Na aba **"Sign-in method"**, clique em **"Email/Password"**
-4. Ative o toggle **"Ativar"**
-5. Clique em **"Salvar"**
+O arquivo `.env.local` não vai para o Git. As variáveis `NEXT_PUBLIC_*` ficam visíveis no
+navegador; não coloque nelas chaves secretas.
 
-## Passo 5: Criar Usuário Administrador
+## Por que o script de migração não funciona
 
-1. Ainda em **"Authentication"**, vá na aba **"Users"**
-2. Clique em **"Adicionar usuário"**
-3. Preencha:
-   - **Email**: admin@pontosturisticos.com (ou seu email)
-   - **Senha**: Crie uma senha forte (mín. 6 caracteres)
-4. Clique em **"Adicionar usuário"**
+Ao executar `node scripts/migrate-to-firestore.js`, ocorre `Cannot find module
+'../lib/firebase'`: o script é JavaScript com `require` e o módulo é um arquivo TypeScript.
+Além disso, `lib/firebase.ts` só cria a conexão com o Firestore no navegador. Uma migração
+exigiria um script próprio para o servidor.
 
-## Passo 6: (Opcional) Configurar Firestore
+## O que falta para o login proteger o admin
 
-Se quiser usar Firestore em vez de JSON para persistência:
-
-1. No painel do Firebase, vá em **"Firestore Database"**
-2. Clique em **"Criar banco de dados"**
-3. Escolha **"Iniciar no modo de produção"**
-4. Selecione a localização: `southamerica-east1` (São Paulo)
-5. Clique em **"Ativar"**
-
-### Regras de Segurança do Firestore
-
-Vá em **"Regras"** e adicione:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Permitir leitura pública de pontos publicados
-    match /points/{pointId} {
-      allow read: if resource.data.published == true;
-      allow write: if request.auth != null;
-    }
-    
-    // Apenas admins podem ler/escrever usuários
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
-```
-
-## Passo 7: Testar Localmente
-
-1. Reinicie o servidor de desenvolvimento:
-   ```bash
-   npm run dev
-   ```
-
-2. Acesse o painel admin (quando implementado):
-   ```
-   http://localhost:3000/admin
-   ```
-
-3. Faça login com as credenciais criadas no Passo 5
-
-## Passo 8: Deploy em Produção
-
-### Vercel
-
-1. No painel da Vercel, vá em **Settings** → **Environment Variables**
-2. Adicione TODAS as variáveis do `.env.local`:
-   - `NEXT_PUBLIC_FIREBASE_API_KEY`
-   - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
-   - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
-   - `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
-   - `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
-   - `NEXT_PUBLIC_FIREBASE_APP_ID`
-
-3. Faça um novo deploy:
-   ```bash
-   vercel --prod
-   ```
-
-## Segurança
-
-### ⚠️ IMPORTANTE
-
-- **NUNCA** commite `.env.local` no Git
-- As variáveis `NEXT_PUBLIC_*` são expostas no frontend (isso é esperado)
-- Para APIs sensíveis, use variáveis sem `NEXT_PUBLIC_` e acesse apenas no backend
-
-### Verificar .gitignore
-
-Confirme que `.env.local` está no `.gitignore`:
-
-```gitignore
-# .gitignore
-.env*.local
-```
-
-## Estrutura de Dados Firestore (Opcional)
-
-Se optar por Firestore, use esta estrutura:
-
-### Coleção `points`
-
-```javascript
-{
-  id: "auto-generated",
-  title: "Theatro 4 de Setembro",
-  subtitle: "Teatro Histórico",
-  description: "Teatro histórico de 1894",
-  descriptionLong: "...",
-  category: "centro-cultural",
-  address: "Praça Marechal Deodoro, Centro",
-  neighborhood: "Centro",
-  latitude: -5.0895,
-  longitude: -42.8019,
-  imageIds: ["1ABC123xyz"],
-  phone: "(86) 3221-7834",
-  schedule: "Seg-Sex 14h-18h",
-  published: true,
-  createdAt: Timestamp,
-  updatedAt: Timestamp
-}
-```
-
-### Migrar de JSON para Firestore
-
-Crie um script `scripts/migrate-to-firestore.ts`:
-
-```typescript
-import { db } from '@/lib/firebase';
-import { collection, addDoc } from 'firebase/firestore';
-import pointsData from '@/data/points.json';
-
-async function migrate() {
-  const pointsRef = collection(db, 'points');
-  
-  for (const point of pointsData) {
-    await addDoc(pointsRef, {
-      ...point,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    });
-  }
-  
-  console.log('Migração concluída!');
-}
-
-migrate();
-```
-
-Execute:
-```bash
-npx ts-node scripts/migrate-to-firestore.ts
-```
-
-## Troubleshooting
-
-### Erro: "Firebase App not initialized"
-
-**Solução**: Verifique se as variáveis de ambiente estão corretas em `.env.local`
-
-### Erro: "Auth domain not authorized"
-
-**Solução**: 
-1. Vá em **Authentication** → **Settings** → **Authorized domains**
-2. Adicione seu domínio (ex: `pontosturisticos.vercel.app`)
-
-### Erro: "Missing or insufficient permissions"
-
-**Solução**: Revise as regras do Firestore (Passo 6)
-
-## Recursos
-
-- **Firebase Console**: https://console.firebase.google.com/
-- **Documentação**: https://firebase.google.com/docs/web/setup
-- **Firebase Auth**: https://firebase.google.com/docs/auth/web/start
-- **Firestore**: https://firebase.google.com/docs/firestore
-
----
-
-Configuração completa! 🔥
+1. Verificar a sessão **no servidor**, nas telas do admin e em POST, PUT e DELETE.
+2. Definir quais usuários podem administrar.
+3. Levar os dados para um banco (por exemplo, o Firestore) com regras de segurança testadas.
+4. Só então liberar o admin fora do modo local.
