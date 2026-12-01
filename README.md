@@ -1,7 +1,8 @@
 # Descubra Piauí
 
 Mapa web de pontos turísticos selecionados do Piauí, com abas para Teresina e para o restante do
-estado, lista, busca, filtro por categoria e atalho "Como chegar" para o Google Maps.
+estado, lista, busca, filtro por categoria, popup com endereço completo e atalho "Como chegar"
+para o Google Maps.
 
 O código está na pasta [`DescubraPiaui/`](DescubraPiaui).
 
@@ -12,10 +13,13 @@ O código está na pasta [`DescubraPiaui/`](DescubraPiaui).
 | Página inicial e mapa públicos, somente leitura | Edição de dados no site publicado |
 | Abas, lista, busca, filtro e popup | Login e banco de dados |
 | Layout para computador e celular | Fotos dos locais |
-| Admin local: listar, criar e editar | Botão de excluir |
+| Admin local: listar, criar (com cidade), editar e excluir | Campo cidade na tela de editar |
 
 Dados atuais: 95 pontos publicados e 26 rascunhos, em `DescubraPiaui/data/points.json`.
 Telefones, horários e parte das localizações ainda precisam de confirmação.
+
+**Status do backlog da Entrega 1:** atendidos HU01–HU05, HU08, HU10, RF01–RF06, RF09, RF10 e RNF01–RNF06; parciais HU07 e RF08 (admin só no modo local; edição sem cidade); não atendidos, por decisão de escopo, HU06/RF07 (login) e HU09/RF11 (imagens). Detalhes na
+[documentação técnica](DescubraPiaui/docs/documentacao-tecnica.md) (seção 12).
 
 ## Requisitos
 
@@ -58,7 +62,7 @@ npm start
 > defina `MODO_LOCAL=true` no site publicado. Como o `npm start` aceita conexões da rede, em
 > modo local use `npm start -- -H 127.0.0.1`.
 >
-> Salvar no admin altera `data/points.json`.
+> Salvar ou excluir no admin altera `data/points.json`.
 
 ## Testar
 
@@ -68,7 +72,7 @@ npm run lint
 npm run build
 ```
 
-Os testes não usam a rede e não alteram `data/points.json`.
+São 123 testes automatizados; eles não usam a rede e não alteram `data/points.json`.
 
 ## Publicar
 
