@@ -1,10 +1,10 @@
 import { GeocodingResult, DEFAULT_CITY } from '@/types';
+import { waitForNominatimSlot } from '@/lib/nominatimThrottle';
 
 const NOMINATIM_BASE_URL = 'https://nominatim.openstreetmap.org';
 // Nominatim exige um User-Agent identificável. Para informar um contato,
 // defina GEOCODING_USER_AGENT no .env.local (não versionado).
 const USER_AGENT = process.env.GEOCODING_USER_AGENT || 'DescubraPiaui/1.0';
-const GEOCODING_DELAY = 1200; // Respeitar limite da API (1 requisição por segundo, com margem)
 
 // Extrai o nome da rua do endereço completo
 export function extractStreetName(address: string): string {
@@ -18,9 +18,12 @@ export function extractStreetName(address: string): string {
   return street.trim();
 }
 
-// Função auxiliar para delay (respeita limites da API)
-function delay(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms));
+// Toda requisição ao Nominatim passa por aqui, respeitando o intervalo global
+async function nominatimFetch(query: string): Promise<Response> {
+  await waitForNominatimSlot();
+  return fetch(`${NOMINATIM_BASE_URL}/search?${query}`, {
+    headers: { 'User-Agent': USER_AGENT },
+  });
 }
 
 // Estratégia 1: Buscar por endereço completo
@@ -29,13 +32,8 @@ async function geocodeByAddress(address: string, city: string): Promise<Geocodin
     const street = extractStreetName(address);
     const query = `${street}, ${city}, Piauí, Brasil`;
     
-    const response = await fetch(
-      `${NOMINATIM_BASE_URL}/search?format=json&q=${encodeURIComponent(query)}&limit=3&countrycodes=br`,
-      {
-        headers: {
-          'User-Agent': USER_AGENT,
-        },
-      }
+    const response = await nominatimFetch(
+      `format=json&q=${encodeURIComponent(query)}&limit=3&countrycodes=br`
     );
     
     if (!response.ok) {
@@ -71,13 +69,8 @@ async function geocodeByCep(cep: string, city: string): Promise<GeocodingResult 
     
     if (cleanCep.length < 8) return null;
     
-    const response = await fetch(
-      `${NOMINATIM_BASE_URL}/search?format=json&postalcode=${cleanCep}&city=${encodeURIComponent(city)}&country=Brazil&limit=1`,
-      {
-        headers: {
-          'User-Agent': USER_AGENT,
-        },
-      }
+    const response = await nominatimFetch(
+      `format=json&postalcode=${cleanCep}&city=${encodeURIComponent(city)}&country=Brazil&limit=1`
     );
     
     if (!response.ok) {
@@ -110,13 +103,8 @@ async function geocodeByNeighborhood(neighborhood: string, city: string): Promis
   try {
     const query = `${neighborhood}, ${city}, PI, Brasil`;
     
-    const response = await fetch(
-      `${NOMINATIM_BASE_URL}/search?format=json&q=${encodeURIComponent(query)}&limit=1`,
-      {
-        headers: {
-          'User-Agent': USER_AGENT,
-        },
-      }
+    const response = await nominatimFetch(
+      `format=json&q=${encodeURIComponent(query)}&limit=1`
     );
     
     if (!response.ok) {
@@ -161,7 +149,6 @@ export async function geocodeAddress(
         console.log('✓ Sucesso com endereço');
         return result;
       }
-      await delay(GEOCODING_DELAY);
     }
     
     // Estratégia 2: Tentar por CEP
@@ -172,7 +159,6 @@ export async function geocodeAddress(
         console.log('✓ Sucesso com CEP');
         return result;
       }
-      await delay(GEOCODING_DELAY);
     }
     
     // Estratégia 3: Tentar por bairro
@@ -193,7 +179,7 @@ export async function geocodeAddress(
   }
 }
 
-// Geocodificação em lote com controle de taxa
+// Geocodificação em lote (o intervalo entre requisições é controlado por nominatimFetch)
 export async function geocodeBatch(
   points: Array<{ address?: string; cep?: string; neighborhood?: string; city?: string }>,
   onProgress?: (current: number, total: number) => void
@@ -207,11 +193,6 @@ export async function geocodeBatch(
     
     if (onProgress) {
       onProgress(i + 1, points.length);
-    }
-    
-    // Delay entre requisições (exceto na última)
-    if (i < points.length - 1) {
-      await delay(GEOCODING_DELAY);
     }
   }
   

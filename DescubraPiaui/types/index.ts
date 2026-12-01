@@ -84,4 +84,3 @@ export function isInScope(point: Pick<TouristPoint, 'city'>, scope: RegionScope)
   const inTeresina = getPointCity(point) === DEFAULT_CITY;
   return scope === 'teresina' ? inTeresina : !inTeresina;
 }
-export const GEOCODING_DELAY = 1200; // ms

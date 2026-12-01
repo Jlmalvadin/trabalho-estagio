@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NOMINATIM_MIN_INTERVAL, resetNominatimThrottle } from '@/lib/nominatimThrottle';
 
 type Geocode = typeof import('@/lib/geocode');
 
@@ -9,7 +10,7 @@ const urlOf = (call: number) => new URL(fetchMock.mock.calls[call][0]);
 let geocode: Geocode;
 
 beforeEach(async () => {
-  vi.useFakeTimers(); // pula a espera de 1,2 s entre tentativas
+  vi.useFakeTimers(); // relógio simulado: nenhuma espera real
   vi.spyOn(console, 'log').mockImplementation(() => {});
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.spyOn(Math, 'random').mockReturnValue(0.5); // zera o deslocamento aleatório
@@ -17,6 +18,7 @@ beforeEach(async () => {
   fetchMock.mockReset();
   vi.stubGlobal('fetch', fetchMock);
   vi.resetModules();
+  resetNominatimThrottle();
   geocode = await import('@/lib/geocode');
 });
 
@@ -106,3 +108,87 @@ describe('geocodificação (com mock, sem rede)', () => {
     expect(progress.mock.calls).toEqual([[1, 2], [2, 2]]);
   });
 });
+
+describe('intervalo global do Nominatim (relógio simulado)', () => {
+  let times: number[];
+
+  beforeEach(() => {
+    vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+    times = [];
+    fetchMock.mockImplementation(async () => {
+      times.push(Date.now());
+      return reply([]);
+    });
+  });
+
+  const gaps = () => times.slice(1).map((time, i) => time - times[i]);
+
+  it('o intervalo configurado é de pelo menos 1100 ms', () => {
+    expect(NOMINATIM_MIN_INTERVAL).toBeGreaterThanOrEqual(1100);
+  });
+
+  it('a primeira requisição não espera', async () => {
+    const start = Date.now();
+    const pending = geocode.geocodeAddress('Rua A');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(times).toEqual([start]);
+    await pending;
+  });
+
+  it('só libera a segunda requisição ao completar 1100 ms', async () => {
+    const pending = geocode.geocodeAddress('Rua A', '64000000');
+    await vi.advanceTimersByTimeAsync(1099);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    await pending;
+  });
+
+  it('vale entre as tentativas por endereço, CEP e bairro', async () => {
+    await run(geocode.geocodeAddress('Rua A', '64000000', 'Centro'));
+    expect(gaps()).toEqual([1100, 1100]);
+  });
+
+  it('vale entre chamadas simultâneas e independentes', async () => {
+    await run(Promise.all([
+      geocode.geocodeAddress('Rua A'),
+      geocode.geocodeAddress(undefined, '64000000'),
+      geocode.geocodeAddress(undefined, undefined, 'Centro'),
+      geocode.geocodeBatch([{ address: 'Rua B' }, { address: 'Rua C' }]),
+    ]));
+    expect(times).toHaveLength(5);
+    expect(Math.min(...gaps())).toBeGreaterThanOrEqual(1100);
+  });
+
+  it('é compartilhado entre cargas diferentes do módulo', async () => {
+    await run(geocode.geocodeAddress('Rua A'));
+    vi.resetModules();
+    const other: Geocode = await import('@/lib/geocode');
+    await run(other.geocodeAddress('Rua B'));
+    expect(gaps()).toEqual([1100]);
+  });
+
+  it('espera apenas o tempo que falta', async () => {
+    await run(geocode.geocodeAddress('Rua A'));
+    await vi.advanceTimersByTimeAsync(700);
+    await run(geocode.geocodeAddress('Rua B'));
+    expect(gaps()).toEqual([1100]);
+  });
+
+  it('não espera se o intervalo já passou', async () => {
+    await run(geocode.geocodeAddress('Rua A'));
+    await vi.advanceTimersByTimeAsync(5000);
+    await run(geocode.geocodeAddress('Rua B'));
+    expect(gaps()).toEqual([5000]);
+  });
+
+  it('continua funcionando depois de um erro de rede', async () => {
+    fetchMock.mockImplementationOnce(async () => {
+      times.push(Date.now());
+      throw new Error('offline');
+    });
+    await run(geocode.geocodeAddress('Rua A', '64000000'));
+    expect(gaps()).toEqual([1100]);
+  });
+});
+
