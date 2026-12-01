@@ -2,6 +2,27 @@
 
 As entradas de 2026 seguem o histórico do Git. As mudanças mais recentes aparecem primeiro.
 
+## 01/12/2026 — Ajustes do backlog
+
+### Funcionalidades
+
+- Botão **Excluir** na lista do admin, com confirmação e chamada ao `DELETE` da API
+  (HU07/RF08; funciona apenas no modo local).
+- Campo **Cidade** no formulário de novo ponto; em branco, o ponto fica em Teresina. A tela de
+  editar ainda não tem esse campo.
+- Popup do mapa mostra o **endereço completo** (logradouro, bairro, cidade, PI e CEP), com o
+  escape contra XSS mantido (RF05).
+- Intervalo mínimo de **1100 ms** entre quaisquer chamadas ao Nominatim, com controle global no
+  processo do servidor (RNF01), em `lib/nominatimThrottle.ts`.
+- Testes automatizados ampliados de 99 para 123.
+
+### Documentação
+
+- Documentação técnica: rastreabilidade backlog × implementação, backlog revisado e gestão do
+  projeto (MoSCoW, fases e WBS da Entrega 1).
+- Plano e relatório de testes ligados a HU, RF e RNF, com matriz requisito → casos.
+- Apresentação, roteiro da demonstração, manual do usuário e README atualizados.
+
 ## 01/12/2026 — Documentação
 
 - Documentação técnica, manual do usuário, roteiro da demonstração e esqueleto da
