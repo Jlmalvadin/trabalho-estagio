@@ -1,7 +1,9 @@
 import { GeocodingResult, DEFAULT_CITY } from '@/types';
 
 const NOMINATIM_BASE_URL = 'https://nominatim.openstreetmap.org';
-const USER_AGENT = 'DescubraPiaui/1.0 (joaolucas.m.s.carvalho@gmail.com)'; // É importante usar um user-agent único e com contato
+// Nominatim exige um User-Agent identificável. Para informar um contato,
+// defina GEOCODING_USER_AGENT no .env.local (não versionado).
+const USER_AGENT = process.env.GEOCODING_USER_AGENT || 'DescubraPiaui/1.0';
 const GEOCODING_DELAY = 1200; // Respeitar limite da API (1 requisição por segundo, com margem)
 
 // Extrai o nome da rua do endereço completo
@@ -44,7 +46,7 @@ async function geocodeByAddress(address: string, city: string): Promise<Geocodin
     const data = await response.json();
     
     // Filtrar resultados que realmente são da cidade (ou ao menos do Piauí)
-    const filtered = data.filter((item: any) =>
+    const filtered = data.filter((item: { display_name?: string }) =>
       (item.display_name?.includes(city) || item.display_name?.includes('Piauí'))
     );
     

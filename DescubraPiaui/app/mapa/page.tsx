@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { TouristPoint, RegionScope, isInScope } from '@/types';
+import { filterPoints } from '@/lib/filterPoints';
 import Sidebar from '@/components/Sidebar';
 
 // Importar Map dinamicamente para evitar problemas de SSR
@@ -22,21 +23,30 @@ export default function MapaPage() {
   const [points, setPoints] = useState<TouristPoint[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedPoint, setSelectedPoint] = useState<string | null>(null);
+  const [selectionRequest, setSelectionRequest] = useState(0);
   const [scope, setScope] = useState<RegionScope>('teresina');
-
-  // Permite abrir direto no recorte do estado via /mapa?regiao=piaui
-  useEffect(() => {
-    const regiao = new URLSearchParams(window.location.search).get('regiao');
-    if (regiao === 'piaui') setScope('piaui');
-  }, []);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   const scopedPoints = useMemo(
     () => points.filter(point => isInScope(point, scope)),
     [points, scope]
   );
 
+  // Mesma lista filtrada alimenta a barra lateral e os marcadores
+  const filteredPoints = useMemo(
+    () => filterPoints(scopedPoints, searchQuery, selectedCategory),
+    [scopedPoints, searchQuery, selectedCategory]
+  );
+
+  const handlePointSelect = (pointId: string) => {
+    setSelectedPoint(pointId);
+    setSelectionRequest(request => request + 1);
+  };
+
   const handleScopeChange = (newScope: RegionScope) => {
     setScope(newScope);
+    setSelectedCategory('');
     setSelectedPoint(null);
     const url = new URL(window.location.href);
     if (newScope === 'piaui') url.searchParams.set('regiao', 'piaui');
@@ -53,6 +63,10 @@ export default function MapaPage() {
         
         const data = await response.json();
         setPoints(data);
+
+        // Permite abrir direto no recorte do estado via /mapa?regiao=piaui
+        const regiao = new URLSearchParams(window.location.search).get('regiao');
+        if (regiao === 'piaui') setScope('piaui');
       } catch (error) {
         console.error('Erro ao carregar pontos:', error);
       } finally {
@@ -76,24 +90,30 @@ export default function MapaPage() {
   }
 
   return (
-    <main className="h-screen flex flex-col md:flex-row overflow-hidden">
+    <main className="h-dvh flex flex-col md:flex-row overflow-hidden">
       {/* Sidebar - Responsivo */}
-      <div className="w-full md:w-96 h-1/2 md:h-full flex-shrink-0 border-b md:border-b-0 md:border-r border-gray-200 bg-white shadow-lg overflow-hidden">
+      <div className="w-full md:w-96 h-[58%] md:h-full flex-shrink-0 border-b md:border-b-0 md:border-r border-gray-200 bg-white shadow-lg overflow-hidden">
         <Sidebar
           points={scopedPoints}
+          filteredPoints={filteredPoints}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
           selectedPoint={selectedPoint}
-          onPointSelect={setSelectedPoint}
+          onPointSelect={handlePointSelect}
           scope={scope}
           onScopeChange={handleScopeChange}
         />
       </div>
 
       {/* Map */}
-      <div className="flex-1 h-1/2 md:h-full">
+      <div className="flex-1 min-h-0 md:h-full">
         <Map
-          points={scopedPoints}
+          points={filteredPoints}
           scope={scope}
           selectedPoint={selectedPoint}
+          selectionRequest={selectionRequest}
           onMarkerClick={setSelectedPoint}
         />
       </div>

@@ -5,7 +5,12 @@ import { TouristPoint, CATEGORIES, RegionScope, getPointCity } from '@/types';
 import { getDriveImageUrl } from '@/lib/driveUtils'; // Importe a função para obter URLs de imagem
 
 interface SidebarProps {
-  points: TouristPoint[];
+  points: TouristPoint[]; // todos os pontos do recorte (contagens)
+  filteredPoints: TouristPoint[]; // após busca e categoria (lista)
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
+  selectedCategory: string;
+  onCategoryChange: (category: string) => void;
   selectedPoint?: string | null;
   onPointSelect: (pointId: string) => void;
   scope: RegionScope;
@@ -17,26 +22,19 @@ const SCOPE_TABS: { value: RegionScope; label: string }[] = [
   { value: 'piaui', label: 'Explore o Piauí' },
 ];
 
-export default function Sidebar({ points, selectedPoint, onPointSelect, scope, onScopeChange }: SidebarProps) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('');
+export default function Sidebar({
+  points,
+  filteredPoints,
+  searchQuery,
+  onSearchChange,
+  selectedCategory,
+  onCategoryChange,
+  selectedPoint,
+  onPointSelect,
+  scope,
+  onScopeChange,
+}: SidebarProps) {
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
-
-  // Filtrar pontos baseado na busca e categoria
-  const filteredPoints = useMemo(() => {
-    return points.filter(point => {
-      const matchesSearch = searchQuery === '' || 
-        point.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        point.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        point.neighborhood?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        getPointCity(point).toLowerCase().includes(searchQuery.toLowerCase()) ||
-        point.address.toLowerCase().includes(searchQuery.toLowerCase());
-
-      const matchesCategory = selectedCategory === '' || point.category === selectedCategory;
-
-      return matchesSearch && matchesCategory;
-    });
-  }, [points, searchQuery, selectedCategory]);
 
   // Agrupar por categoria
   const pointsByCategory = useMemo(() => {
@@ -50,16 +48,16 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
   return (
     <div className="h-full flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       {/* Header com gradiente */}
-      <div className="p-4 bg-gradient-to-r from-blue-600 to-green-600 text-white shadow-lg">
-        <h2 className="text-xl font-bold mb-1 flex items-center gap-2">
+      <div className="p-2 md:p-4 bg-gradient-to-r from-blue-600 to-green-600 text-white shadow-lg">
+        <h2 className="text-base md:text-xl font-bold md:mb-1 flex items-center gap-2">
           <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-4.418 0-8 3.582-8 8 0 4.218 5.61 10.592 7.234 12.38.384.41.986.41 1.37 0 1.624-1.788 7.234-8.162 7.234-12.38 0-4.418-3.582-8-8-8zm0 11.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
           Descubra Piauí
         </h2>
-        <p className="text-sm opacity-90 flex items-center gap-1">
+        <p className="text-sm opacity-90 hidden md:flex items-center gap-1">
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0 18c4.411 0 8-3.589 8-8s-3.589-8-8-8-8 3.589-8 8 3.589 8 8 8zm0-16c-3.309 0-6 2.691-6 6s2.691 6 6 6 6-2.691 6-6-2.691-6-6-6zm0 10c-2.206 0-4-1.794-4-4s1.794-4 4-4 4 1.794 4 4-1.794 4-4 4z"/></svg>
           {scope === 'teresina' ? 'Capital do Piauí' : 'Pontos turísticos pelo estado'}
         </p>
-        <div className="mt-3 flex gap-2 text-xs">
+        <div className="mt-3 hidden md:flex gap-2 text-xs">
           <div className="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
             <span className="font-semibold">{points.length}</span> locais
           </div>
@@ -69,16 +67,15 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
         </div>
 
         {/* Alternar entre a capital e o restante do estado */}
-        <div className="mt-3 grid grid-cols-2 gap-1 p-1 bg-white/20 rounded-lg text-sm">
+        <div className="mt-2 md:mt-3 grid grid-cols-2 gap-1 p-1 bg-white/20 rounded-lg text-sm">
           {SCOPE_TABS.map(tab => (
             <button
               key={tab.value}
               onClick={() => {
                 if (tab.value === scope) return;
-                setSelectedCategory('');
                 onScopeChange(tab.value);
               }}
-              className={`py-1.5 rounded-md font-semibold transition-all ${
+              className={`py-1 md:py-1.5 rounded-md font-semibold transition-all ${
                 scope === tab.value
                   ? 'bg-white text-blue-700 shadow'
                   : 'text-white hover:bg-white/20'
@@ -91,13 +88,13 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
       </div>
 
       {/* Campo de busca aprimorado */}
-      <div className="p-4 border-b border-gray-200 bg-white shadow-sm dark:bg-gray-800 dark:border-gray-700">
+      <div className="p-2 md:p-4 border-b border-gray-200 bg-white shadow-sm dark:bg-gray-800 dark:border-gray-700">
         <div className="relative">
           <input
             type="text"
             placeholder="Buscar ponto turístico..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => onSearchChange(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100 dark:placeholder-gray-400 text-sm"
           />
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
@@ -105,7 +102,7 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
           </span>
           {searchQuery && (
             <button
-              onClick={() => setSearchQuery('')}
+              onClick={() => onSearchChange('')}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/></svg>
@@ -115,8 +112,8 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
       </div>
 
       {/* Filtro de categorias com pills e alternância de visualização */}
-      <div className="p-4 border-b border-gray-200 bg-white dark:bg-gray-800 dark:border-gray-700">
-        <div className="flex items-center justify-between mb-3">
+      <div className="p-2 md:p-4 border-b border-gray-200 bg-white dark:bg-gray-800 dark:border-gray-700">
+        <div className="hidden md:flex items-center justify-between mb-3">
           <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">
             Categorias:
           </label>
@@ -134,9 +131,9 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
         </div>
         
         {/* Quick Category Pills */}
-        <div className="flex flex-wrap gap-2 mb-3">
+        <div className="flex flex-nowrap md:flex-wrap gap-2 md:mb-3 overflow-x-auto [&>button]:shrink-0">
           <button
-            onClick={() => setSelectedCategory('')}
+            onClick={() => onCategoryChange('')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
               selectedCategory === ''
                 ? 'bg-blue-600 text-white shadow-md'
@@ -148,7 +145,7 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
           {CATEGORIES.filter(cat => pointsByCategory[cat.value] > 0).map(cat => (
             <button
               key={cat.value}
-              onClick={() => setSelectedCategory(selectedCategory === cat.value ? '' : cat.value)}
+              onClick={() => onCategoryChange(selectedCategory === cat.value ? '' : cat.value)}
               className={`px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1 ${
                 selectedCategory === cat.value
                   ? 'bg-blue-600 text-white shadow-md'
@@ -162,7 +159,7 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
       </div>
 
       {/* Estatísticas de busca */}
-      <div className="p-3 bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <div className="px-3 py-1 md:p-3 bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
         <div className="text-sm text-gray-700 dark:text-gray-300">
           <p className="font-bold text-blue-600 flex items-center gap-2">
             <svg className="w-4 h-4 animate-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0 18c4.411 0 8-3.589 8-8s-3.589-8-8-8-8 3.589-8 8 3.589 8 8 8zm0-16c-3.309 0-6 2.691-6 6s2.691 6 6 6 6-2.691 6-6-2.691-6-6-6zm0 10c-2.206 0-4-1.794-4-4s1.794-4 4-4 4 1.794 4 4-1.794 4-4 4z"/></svg>
@@ -177,7 +174,7 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
       </div>
 
       {/* Lista de Pontos */}
-      <div className="flex-1 overflow-y-auto p-3">
+      <div className="flex-1 min-h-0 overflow-y-auto p-2 md:p-3">
         {filteredPoints.length === 0 ? (
           <div className="text-center py-12 text-gray-500">
             <div className="text-6xl mb-4">😔</div>
@@ -199,7 +196,7 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
                   onClick={() => onPointSelect(point.id)}
                   style={{ animationDelay: `${index * 50}ms` }}
                   className={`
-                    group p-4 bg-white dark:bg-gray-800 rounded-xl cursor-pointer transition-all duration-300
+                    group p-3 md:p-4 bg-white dark:bg-gray-800 rounded-xl cursor-pointer transition-all duration-300
                     border shadow-sm hover:shadow-lg animate-fadeIn
                     ${isSelected
                       ? 'border-blue-500 ring-2 ring-blue-500 bg-blue-50 dark:bg-blue-900 transform scale-[1.02] shadow-md'
@@ -209,6 +206,8 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
                 >
                   <div className="flex items-start gap-3">
                     {imageUrl && (
+                      // Miniatura externa (Google Drive), sem otimização do next/image
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img src={imageUrl} alt={point.title} className="w-16 h-16 object-cover rounded-lg flex-shrink-0 shadow-sm" />
                     )}
                     <div className="flex-1 min-w-0">
@@ -239,7 +238,7 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
                         )}
                       </div>
                       {point.description && viewMode === 'list' && (
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2">
+                        <p className="max-md:hidden! text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2">
                           {point.description}
                         </p>
                       )}
@@ -253,7 +252,7 @@ export default function Sidebar({ points, selectedPoint, onPointSelect, scope, o
       </div>
 
       {/* Footer com estatísticas */}
-      <div className="p-4 bg-gray-800 dark:bg-gray-900 text-white text-center text-sm">
+      <div className="hidden md:block p-4 bg-gray-800 dark:bg-gray-900 text-white text-center text-sm">
         <p className="mb-1 opacity-80">
           {scope === 'teresina' ? 'Descubra Piauí • Teresina' : 'Descubra Piauí • Explore o estado'}
         </p>

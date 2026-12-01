@@ -1,6 +1,5 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { getPointById, updatePoint } from '@/lib/pointsServer';
 import { useRouter, useParams } from 'next/navigation';
 import { TouristPoint, CATEGORIES } from '@/types';
 
@@ -53,7 +52,10 @@ export default function EditPointPage() {
         return;
       }
       try {
-        const point = await getPointById(id);
+        const response = await fetch('/api/points?all=true');
+        if (!response.ok) throw new Error('Falha ao consultar a API.');
+        const points: TouristPoint[] = await response.json();
+        const point = points.find(p => p.id === id);
         if (!point) {
           setError('Ponto não encontrado.');
           setLoading(false);
@@ -66,8 +68,8 @@ export default function EditPointPage() {
           longitude: point.longitude ?? '', // Garante string vazia se undefined/null
           cep: point.cep ?? '', // Garante string vazia se undefined/null
         });
-      } catch (err: any) {
-        setError('Erro ao carregar ponto: ' + (err.message || ''));
+      } catch (err) {
+        setError('Erro ao carregar ponto: ' + (err instanceof Error ? err.message : ''));
       } finally {
         setLoading(false);
       }
@@ -95,21 +97,29 @@ export default function EditPointPage() {
 
     try {
       // Transforma os dados do formulário para o formato esperado por TouristPoint
-      const dataToUpdate: Partial<TouristPoint> = {
+      const dataToUpdate = {
         ...form, // Copia as propriedades que são compatíveis diretamente
         imageIds: form.imageIds.split(',').map((s: string) => s.trim()).filter(Boolean), // Converte string para array de strings, garantindo tipagem de 's'
-        // Converte latitude/longitude de string para number, ou undefined se for string vazia
-        latitude: typeof form.latitude === 'string' && form.latitude !== '' ? parseFloat(form.latitude) : (form.latitude as number | undefined),
-        longitude: typeof form.longitude === 'string' && form.longitude !== '' ? parseFloat(form.longitude) : (form.longitude as number | undefined),
+        // Converte latitude/longitude para number; campo vazio vira null (limpa o valor)
+        latitude: form.latitude === '' || form.latitude === undefined ? null : Number(form.latitude),
+        longitude: form.longitude === '' || form.longitude === undefined ? null : Number(form.longitude),
       };
       
-      await updatePoint(id, dataToUpdate);
+      const response = await fetch('/api/points', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...dataToUpdate, id }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.error || `Erro ${response.status}`);
+      }
       setSuccess('Ponto atualizado com sucesso!');
       setTimeout(() => {
         router.push('/admin/points');
       }, 1500);
-    } catch (err: any) {
-      setError('Erro ao atualizar ponto: ' + (err.message || ''));
+    } catch (err) {
+      setError('Erro ao atualizar ponto: ' + (err instanceof Error ? err.message : ''));
     }
   };
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
@@ -8,24 +8,24 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import 'leaflet.markercluster';
 import { TouristPoint, TERESINA_CENTER, DEFAULT_ZOOM, CATEGORIES, RegionScope, getPointCity } from '@/types';
 import { getDriveImageUrl } from '@/lib/driveUtils';
+import { escapeHtml } from '@/lib/escapeHtml';
 
 interface MapComponentProps {
   points: TouristPoint[];
   scope?: RegionScope;
   selectedPoint?: string | null;
+  selectionRequest?: number; // muda a cada clique na lista, mesmo no mesmo card
   onMarkerClick?: (pointId: string) => void;
 }
 
-export default function MapComponent({ points, scope = 'teresina', selectedPoint, onMarkerClick }: MapComponentProps) {
+export default function MapComponent({ points, scope = 'teresina', selectedPoint, selectionRequest = 0, onMarkerClick }: MapComponentProps) {
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.MarkerClusterGroup | null>(null);
   const markerMapRef = useRef<Map<string, L.Marker>>(new Map());
-  const [mapLoaded, setMapLoaded] = useState(false);
+  const selectedPointRef = useRef(selectedPoint);
 
   // Inicializar mapa
   useEffect(() => {
-    if (typeof window === 'undefined' || mapLoaded) return;
-
     const map = L.map('map', {
       center: [TERESINA_CENTER.lat, TERESINA_CENTER.lng],
       zoom: DEFAULT_ZOOM,
@@ -38,7 +38,7 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
     }).addTo(map);
 
     // Adicionar controle de zoom customizado
-    L.control.zoom({ position: 'topright' }).addTo(map);
+    L.control.zoom({ position: 'topleft' }).addTo(map);
 
     // Criar grupo de clusters
     const markerClusterGroup = L.markerClusterGroup({
@@ -66,19 +66,22 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
 
     mapRef.current = map;
     markersRef.current = markerClusterGroup;
-    setMapLoaded(true);
 
     return () => {
       map.remove();
       mapRef.current = null;
       markersRef.current = null;
-      setMapLoaded(false);
     };
   }, []);
 
-  // Atualizar marcadores quando os pontos mudarem
+  // Guarda a seleção atual sem reexecutar o efeito do popup
   useEffect(() => {
-    if (!mapRef.current || !markersRef.current || !mapLoaded) return;
+    selectedPointRef.current = selectedPoint;
+  }, [selectedPoint]);
+
+  // Atualizar marcadores quando os pontos mudarem (roda depois da inicialização acima)
+  useEffect(() => {
+    if (!mapRef.current || !markersRef.current) return;
 
     // Limpar marcadores existentes
     markersRef.current.clearLayers();
@@ -101,6 +104,18 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
       const popupContent = createPopupContent(point);
       marker.bindPopup(popupContent, { maxWidth: 300 });
 
+      // Em telas pequenas o popup precisa caber no mapa e não ficar sob os botões
+      marker.on('popupopen', () => {
+        const popup = marker.getPopup();
+        const map = mapRef.current;
+        if (!popup || !map) return;
+        const small = map.getSize().x < 500;
+        popup.options.maxWidth = small ? 260 : 300;
+        popup.options.maxHeight = Math.max(map.getSize().y - (small ? 110 : 80), 120);
+        popup.options.autoPanPaddingTopLeft = L.point(10, small ? 55 : 10);
+        popup.update();
+      });
+
       // Evento de clique
       marker.on('click', () => {
         if (onMarkerClick) {
@@ -113,34 +128,36 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
     });
 
     // Ajustar visualização para mostrar todos os marcadores
-    if (points.length > 0 && markersRef.current.getBounds().isValid()) {
-      setTimeout(() => {
-        mapRef.current!.fitBounds(markersRef.current!.getBounds(), {
-          padding: [50, 50],
-          maxZoom: 13,
-        });
-      }, 100);
-    }
-  }, [points, mapLoaded, onMarkerClick]);
+    if (points.length === 0) return;
+    const timer = setTimeout(() => {
+      const bounds = markersRef.current?.getBounds();
+      if (bounds?.isValid()) {
+        mapRef.current?.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
+      }
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [points, onMarkerClick]);
 
-  // Centralizar no ponto selecionado
+  // Centralizar no ponto escolhido na lista e abrir o popup
   useEffect(() => {
-    if (!mapRef.current || !selectedPoint) return;
+    const map = mapRef.current;
+    const cluster = markersRef.current;
+    if (!map || !cluster || !selectionRequest || !selectedPointRef.current) return;
 
-    const marker = markerMapRef.current.get(selectedPoint);
-    if (marker) {
-      const latLng = marker.getLatLng();
-      mapRef.current.setView(latLng, 16, { animate: true });
-      marker.openPopup();
-    }
-  }, [selectedPoint]);
+    const marker = markerMapRef.current.get(selectedPointRef.current);
+    if (!marker) return;
+
+    map.setView(marker.getLatLng(), 16, { animate: false });
+    // Espera o marcador sair do agrupamento antes de abrir o popup
+    cluster.zoomToShowLayer(marker, () => marker.openPopup());
+  }, [selectionRequest]);
 
   return (
     <div className="relative w-full h-full">
       <div id="map" className="w-full h-full rounded-lg shadow-lg" />
       
       {/* Control Panel */}
-      <div className="absolute top-4 right-4 z-[1000] flex flex-col gap-2 p-2 bg-white rounded-lg shadow-md">
+      <div className="absolute top-2 right-2 md:top-4 md:right-4 z-[1000] flex flex-row md:flex-col gap-1 md:gap-2 p-1 md:p-2 bg-white rounded-lg shadow-md">
         {/* Botão Centralizar (só faz sentido no recorte da capital) */}
         {scope === 'teresina' && (
         <button
@@ -151,7 +168,7 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
               });
             }
           }}
-          className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm transition-all flex items-center justify-center text-sm"
+          className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-1 px-2 md:py-2 md:px-4 rounded-md shadow-sm transition-all flex items-center justify-center text-xs md:text-sm"
           title="Centralizar em Teresina"
         >
           <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-4.418 0-8 3.582-8 8 0 4.218 5.61 10.592 7.234 12.38.384.41.986.41 1.37 0 1.624-1.788 7.234-8.162 7.234-12.38 0-4.418-3.582-8-8-8zm0 11.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
@@ -169,7 +186,7 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
               });
             }
           }}
-          className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-md shadow-sm transition-all flex items-center justify-center text-sm"
+          className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-1 px-2 md:py-2 md:px-4 rounded-md shadow-sm transition-all flex items-center justify-center text-xs md:text-sm"
           title="Ver todos os pontos"
         >
           <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0 18c4.411 0 8-3.589 8-8s-3.589-8-8-8-8 3.589-8 8 3.589 8 8 8zm0-16c-3.309 0-6 2.691-6 6s2.691 6 6 6 6-2.691 6-6-2.691-6-6-6zm0 10c-2.206 0-4-1.794-4-4s1.794-4 4-4 4 1.794 4 4-1.794 4-4 4z"/></svg>
@@ -178,21 +195,12 @@ export default function MapComponent({ points, scope = 'teresina', selectedPoint
 
         {/* Info Badge */}
         {points.length > 0 && (
-          <div className="bg-gray-100 text-gray-700 text-xs py-2 px-3 rounded-md font-medium text-center">
+          <div className="hidden md:block bg-gray-100 text-gray-700 text-xs py-2 px-3 rounded-md font-medium text-center">
             <span className="font-bold text-blue-600">{points.length}</span> pontos no mapa
           </div>
         )}
       </div>
 
-      {/* Loading indicator when no points */}
-      {!mapLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white/90 z-[2000] rounded-lg">
-          <div className="text-center">
-            <div className="text-4xl mb-2 animate-bounce">🌍</div> {/* Ícone mais neutro */}
-            <p className="text-gray-600 font-medium">Carregando mapa...</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -264,14 +272,20 @@ function createCustomIcon(svgHtml: string, category: string): L.DivIcon {
 
 // Criar conteúdo do popup
 function createPopupContent(point: TouristPoint): string {
+  // Todo texto vindo dos dados é escapado antes de entrar no HTML
+  const title = escapeHtml(point.title);
+  const destination = `${Number(point.latitude)},${Number(point.longitude)}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+  const searchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${point.title}, ${getPointCity(point)}, PI`)}`;
+
   const imageHtml = point.imageIds && point.imageIds.length > 0
-    ? `<img 
-        src="${getDriveImageUrl(point.imageIds[0], 'medium')}" 
-        alt="${point.title}"
+    ? `<img class="popup-image"
+        src="${escapeHtml(getDriveImageUrl(encodeURIComponent(point.imageIds[0]), 'medium'))}" 
+        alt="${title}"
         style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"
         loading="lazy"
       />`
-    : `<div style="width: 100%; height: 160px; background: linear-gradient(135deg, #3498db, #2ecc71); border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: white;">
+    : `<div class="popup-image" style="width: 100%; height: 160px; background: linear-gradient(135deg, #3498db, #2ecc71); border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: white;">
         ${CATEGORIES.find(c => c.value === point.category)?.icon || '📍'}
       </div>`;
 
@@ -283,9 +297,9 @@ function createPopupContent(point: TouristPoint): string {
       
       <div style="margin-bottom: 10px;">
         <h3 style="color: #2c3e50; margin: 0 0 4px 0; font-size: 1.2em; font-weight: 700; line-height: 1.3;">
-          ${point.title}
+          ${title}
         </h3>
-        ${point.subtitle ? `<p style="color: #7f8c8d; font-size: 0.9em; margin: 0 0 8px 0; font-weight: 500;">${point.subtitle}</p>` : ''}
+        ${point.subtitle ? `<p style="color: #7f8c8d; font-size: 0.9em; margin: 0 0 8px 0; font-weight: 500;">${escapeHtml(point.subtitle)}</p>` : ''}
       </div>
 
       <div style="background: #f9f9f9; padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #eee;">
@@ -298,35 +312,38 @@ function createPopupContent(point: TouristPoint): string {
         
         <p style="margin: 6px 0; font-size: 0.85em; display: flex; align-items: center; gap: 8px;">
           <span style="color: #7f8c8d;">&#x1F4CD;</span>
-          <span><strong>Local:</strong> ${[point.neighborhood, getPointCity(point)].filter(Boolean).join(', ')}</span>
+          <span><strong>Local:</strong> ${escapeHtml([point.neighborhood, getPointCity(point)].filter(Boolean).join(', '))}</span>
         </p>
         
         ${point.phone ? `
           <p style="margin: 6px 0; font-size: 0.85em; display: flex; align-items: center; gap: 8px;">
             <span style="color: #2ecc71;">&#x260E;</span>
-            <span><strong>Telefone:</strong> <a href="tel:${point.phone}" style="color: #2ecc71; text-decoration: none;">${point.phone}</a></span>
+            <span><strong>Telefone:</strong> <a href="tel:${escapeHtml(point.phone)}" style="color: #2ecc71; text-decoration: none;">${escapeHtml(point.phone)}</a></span>
           </p>
         ` : ''}
         
         ${point.schedule ? `
           <p style="margin: 6px 0; font-size: 0.85em; display: flex; align-items: center; gap: 8px;">
             <span style="color: #f39c12;">&#x23F1;</span>
-            <span><strong>Horário:</strong> ${point.schedule}</span>
+            <span><strong>Horário:</strong> ${escapeHtml(point.schedule)}</span>
           </p>
         ` : ''}
       </div>
       
       <p style="margin: 12px 0 8px 0; color: #555; font-size: 0.9em; line-height: 1.5;">
-        ${point.description}
+        ${escapeHtml(point.description)}
       </p>
       
       <div style="display: flex; gap: 10px; margin-top: 15px;">
-        <button
-          onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${point.latitude},${point.longitude}', '_blank')"
+        <a
+          href="${escapeHtml(directionsUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
           style="
+            text-decoration: none;
             flex: 1;
             background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-            color: white;
+            color: white !important;
             border: none;
             padding: 10px 15px;
             border-radius: 8px;
@@ -344,13 +361,17 @@ function createPopupContent(point: TouristPoint): string {
         >
           <svg style="width:16px; height:16px; margin-right: 6px;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-4.418 0-8 3.582-8 8 0 4.218 5.61 10.592 7.234 12.38.384.41.986.41 1.37 0 1.624-1.788 7.234-8.162 7.234-12.38 0-4.418-3.582-8-8-8zm0 11.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
           Como chegar
-        </button>
+        </a>
         
-        <button
-          onclick="window.open('https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${point.title}, ${getPointCity(point)}, PI`)}', '_blank')"
+        <a
+          href="${escapeHtml(searchUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
           style="
+            display: flex;
+            align-items: center;
             background: white;
-            color: #555;
+            color: #555 !important;
             border: 1px solid #bdc3c7;
             padding: 10px 15px;
             border-radius: 8px;
@@ -365,7 +386,7 @@ function createPopupContent(point: TouristPoint): string {
           title="Ver no Google Maps"
         >
           <svg style="width:16px; height:16px;" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-        </button>
+        </a>
       </div>
     </div>
   `;

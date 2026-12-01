@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { getPoints } from '@/lib/pointsServer';
 import { TouristPoint } from '@/types';
 
+// Lê o JSON a cada requisição, para não exibir dados congelados no build
+export const dynamic = 'force-dynamic';
+
 export default async function AdminPointsPage() {
   const points: TouristPoint[] = await getPoints({ all: true });
 

@@ -43,7 +43,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 animate-fadeIn animation-delay-1000">
             <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all hover:scale-105 shadow-lg">
               <div className="text-4xl text-white mb-3">📍</div>
-              <div className="text-2xl font-bold text-white mb-1">15+</div>
+              <div className="text-2xl font-bold text-white mb-1">90+</div>
               <div className="text-white/80">Locais Incríveis</div>
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all hover:scale-105 shadow-lg">
@@ -115,11 +115,11 @@ export default function Home() {
 
             {/* Feature 2 */}
             <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md hover:shadow-xl transition-shadow border border-gray-100 dark:border-gray-700">
-              <div className="text-5xl text-green-500 mb-4">📸</div>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Fotos e Descrições</h3>
+              <div className="text-5xl text-green-500 mb-4">📖</div>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Descrições dos Locais</h3>
               <p className="text-gray-700 dark:text-gray-300">
-                Visualize fotos dos locais e leia descrições completas sobre a história
-                e características de cada ponto turístico.
+                Leia sobre cada ponto turístico, com categoria, localização
+                e um resumo do que conhecer.
               </p>
             </div>
 
