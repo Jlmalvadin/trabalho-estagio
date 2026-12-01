@@ -54,8 +54,8 @@ informações da equipe.
 - Entregas incrementais, agrupadas por data no histórico do Git
 - Não usados formalmente: sprints de duração fixa, papéis definidos e cerimônias
 - Lição: definir papéis e sprints na evolução do projeto
-- Apoio do histórico do Git: início em 27/09, revisão do README em 27/10, estabilização,
-  testes, documentação e ajustes do backlog em 01/12; entrega em 04/12
+- Entregas: código-base enviado ao repositório em 27/09; fase final de estabilização, testes e
+  documentação em 01/12 (ver `git log`); entrega em 04/12
 - Detalhes na [documentação técnica, seção 13](documentacao-tecnica.md)
 
 ---
