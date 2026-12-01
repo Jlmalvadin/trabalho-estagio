@@ -1,26 +1,33 @@
 # Manual do usuário — Descubra Piauí
 
 Um mapa para conhecer pontos turísticos do Piauí. Não precisa de cadastro nem senha.
-Funciona no computador e no celular, com internet.
+O site não está publicado na internet: ele roda no computador onde foi instalado, e o mapa
+precisa de internet para carregar.
 
 ## 1. Abrir o site
 
-1. Abra o navegador de internet (por exemplo, o Chrome).
-2. Digite o endereço: **[ENDEREÇO DO SITE]**
-3. Na página inicial, toque em **Explorar o Mapa**.
+É preciso ter o Node.js e uma cópia do projeto; os detalhes estão no
+[README](../../README.md).
+
+1. Na pasta `DescubraPiaui`, instale uma vez com `npm install`.
+2. Para abrir, rode `npm run dev` e deixe essa janela aberta.
+3. No navegador do mesmo computador (por exemplo, o Chrome), abra **http://localhost:3000**.
+4. Na página inicial, clique em **Explorar o Mapa**.
 
 [PRINT] Página inicial com o botão "Explorar o Mapa".
 
 ## 2. Conhecer a tela do mapa
 
-| Onde | No computador | No celular |
+Com a janela do navegador estreita, a tela muda para o formato de celular.
+
+| Onde | Tela larga | Tela estreita (como a de celular) |
 |---|---|---|
 | Lista de locais, busca e categorias | À esquerda | Em cima |
 | Mapa | À direita | Embaixo |
 
 No mapa:
 
-- **+** e **−** aproximam e afastam. No celular, você também pode usar dois dedos.
+- **+** e **−** aproximam e afastam. Numa tela de toque, você também pode usar dois dedos.
 - Um **círculo com número** reúne vários locais próximos. Toque nele para ver cada um.
 - **Ver Todos** mostra todos os locais da lista.
 - **Centralizar** volta para Teresina (aparece só na aba Teresina).
@@ -53,7 +60,7 @@ troque de aba. A busca vale para a aba aberta.
 ## 5. Filtrar por categoria
 
 1. Abaixo da busca, escolha uma categoria, como **Museu**, **Parque** ou **Praia**.
-   No celular, deslize a linha para o lado para ver todas.
+   Em tela estreita, deslize a linha para o lado para ver todas.
 2. Para voltar a ver tudo, toque em **Todos** ou na mesma categoria outra vez.
 
 O número ao lado de cada categoria indica quantos locais há na aba.
@@ -65,11 +72,11 @@ O número ao lado de cada categoria indica quantos locais há na aba.
 Toque em um local da **lista** ou em um **marcador** do mapa. Abre uma janelinha com nome,
 categoria, endereço completo e descrição. Alguns locais mostram também telefone e horário.
 
-- No celular, **role dentro da janelinha** para ver o restante.
+- Em tela estreita, **role dentro da janelinha** para ver o restante.
 - Para fechar, toque no **×**.
 
 > Telefones e horários podem estar desatualizados. Confirme antes de sair.
-> O site ainda não tem fotos dos locais.
+> O site não tem fotos dos locais.
 
 [PRINT] Janelinha de um local aberta.
 
@@ -90,5 +97,6 @@ O botão com a **lupa** apenas procura o local no Google Maps.
 | Problema | O que fazer |
 |---|---|
 | O mapa não aparece | Verifique a internet e atualize a página |
+| A página não abre | Confira se `npm run dev` continua rodando |
 | Um local não está na lista | Troque de aba, limpe a busca e toque em **Todos** |
 | A janelinha cobre o mapa | Toque no **×** para fechar |
