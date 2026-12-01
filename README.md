@@ -86,8 +86,11 @@ São 123 testes automatizados; eles não usam a rede e não alteram `data/points
 - [Manual do usuário](DescubraPiaui/docs/manual-do-usuario.md)
 - [Plano de testes](DescubraPiaui/docs/plano-de-testes.md)
 - [Relatório de testes](DescubraPiaui/docs/relatorio-de-testes.md)
-- [Roteiro da demonstração](DescubraPiaui/docs/roteiro-da-demonstracao.md)
+- [Roteiro do vídeo de demonstração](DescubraPiaui/docs/roteiro-da-demonstracao.md)
 - [Apresentação](DescubraPiaui/docs/apresentacao.md)
+
+Entrega: Estágio, professor Mauro, em 04/12/2026, de forma online (slides e vídeo de
+demonstração).
 
 ## Créditos
 
