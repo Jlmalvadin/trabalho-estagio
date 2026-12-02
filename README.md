@@ -101,14 +101,12 @@ demonstração).
 
 Equipe Descubra Piauí:
 
-- João Lucas Martins Silva Carvalho
-- João Gabriel Silva Rabelo
-- Vitor Daniel Alves Mousinho
-- João Tiago Lima Carvalho
+- Product Owner: Vitor Daniel Alves Mousinho
+- Scrum Master: João Tiago Lima Carvalho
+- Desenvolvedores: João Lucas Martins Silva Carvalho e João Gabriel Silva Rabelo
 
-O projeto seguiu um **Scrum adaptado**, sem papéis formais: João Lucas Martins Silva Carvalho
-conduziu a maior parte do desenvolvimento, e os demais integrantes revisaram e ajustaram o
-trabalho. Detalhes na [documentação técnica](DescubraPiaui/docs/documentacao-tecnica.md)
+Todos os integrantes participaram de todas as etapas do projeto. O projeto seguiu um **Scrum
+adaptado**; detalhes na [documentação técnica](DescubraPiaui/docs/documentacao-tecnica.md)
 (seção 13).
 
 Mapa © colaboradores do
