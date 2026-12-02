@@ -92,7 +92,36 @@ Depois de CM-13 e CM-14, os dados foram restaurados com `git checkout -- data/po
 - **HU06 / RF07 (login):** não atendido; só a mitigação pelo `MODO_LOCAL` foi testada.
 - **HU09 / RF11 (imagens):** adiado; só a montagem da URL do Drive foi testada.
 
-## 5. Observações e riscos
+## 5. Execução em ambiente limpo (02/12/2026)
+
+Execução por script, feita pelo assistente de IA, em uma cópia nova do projeto. **Não
+substitui os casos manuais** (CM-01 a CM-14).
+
+| Item | Resultado |
+|---|---|
+| Ambiente | Linux, Node.js 22.23.5 |
+| `npm ci` | Dependências instaladas |
+| `npm run lint` | Sem erros |
+| `npm run build` | Passou, com as 10 rotas |
+| `npm test` | 123 de 123 testes passaram |
+| `npm audit` | 4 alertas altos, ligados ao Firebase |
+
+**Site em produção, sem `MODO_LOCAL`:**
+
+| Requisição | Resposta |
+|---|---|
+| `/`, `/mapa` e `/api/points` | 200 |
+| `/api/points?all=true`, POST, PUT e DELETE | 403 |
+| `/admin/*` | 404 |
+
+**Com `MODO_LOCAL=true`:**
+
+| Requisição | Resposta |
+|---|---|
+| `/`, `/mapa` e `/admin/dashboard` | 200 |
+| `/api/points` | 95 pontos publicados |
+
+## 6. Observações e riscos
 
 1. No celular, a lista mostra cerca de um cartão e meio por vez.
 2. O admin não pede senha; a única proteção é o modo local.
@@ -106,7 +135,7 @@ Depois de CM-13 e CM-14, os dados foram restaurados com `git checkout -- data/po
    acessibilidade.
 10. Os testes ainda não rodam automaticamente em um serviço de integração contínua.
 
-## 6. Conclusões
+## 7. Conclusões
 
 Os 11 casos automatizados (123 testes) e os 14 casos manuais (CM-01 a CM-14) passaram no
 ambiente local.
