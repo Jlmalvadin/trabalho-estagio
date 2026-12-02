@@ -442,8 +442,7 @@ Integrantes:
 - João Tiago Lima Carvalho
 
 Não houve papéis formais (Product Owner, Scrum Master): todos colaboraram de forma horizontal.
-João Lucas Martins Silva Carvalho conduziu a maior parte do desenvolvimento; João Gabriel Silva
-Rabelo, Vitor Daniel Alves Mousinho e João Tiago Lima Carvalho revisaram e ajustaram o trabalho.
+todos revisaram e ajustaram o trabalho.
 
 A equipe fez reuniões de alinhamento e revisão, presenciais e online (Discord), durante o período do projeto; datas e quantidade não foram registradas.
 
