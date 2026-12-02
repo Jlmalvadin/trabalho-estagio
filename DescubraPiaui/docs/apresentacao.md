@@ -9,10 +9,9 @@ apresentação ao vivo.
 
 - Mapa de pontos turísticos do Piauí
 - Equipe:
-  - João Lucas Martins Silva Carvalho
-  - João Gabriel Silva Rabelo
-  - Vitor Daniel Alves Mousinho
-  - João Tiago Lima Carvalho
+  - Product Owner: Vitor Daniel Alves Mousinho
+  - Scrum Master: João Tiago Lima Carvalho
+  - Desenvolvedores: João Lucas Martins Silva Carvalho e João Gabriel Silva Rabelo
 - Disciplina: Estágio
 - Professor: Mauro
 - Data: 04/12/2026, entrega online (slides e vídeo de demonstração)
@@ -50,9 +49,9 @@ apresentação ao vivo.
 
 ## 5. Gestão: Scrum adaptado
 
-- Sem papéis formais: colaboração horizontal
-- João Lucas Martins Silva Carvalho conduziu a maior parte do desenvolvimento; João Gabriel
-  Silva Rabelo, Vitor Daniel Alves Mousinho e João Tiago Lima Carvalho revisaram e ajustaram
+- Papéis: Vitor Daniel Alves Mousinho (Product Owner), João Tiago Lima Carvalho (Scrum
+  Master), João Lucas Martins Silva Carvalho e João Gabriel Silva Rabelo (desenvolvedores)
+- Todos os integrantes participaram de todas as etapas do projeto.
 - Reuniões de alinhamento e revisão presenciais e online (Discord), durante o período do
   projeto; datas e quantidade não foram registradas
 - Backlog da Entrega 1: HU01–HU10, RF01–RF11, RNF01–RNF06
@@ -60,8 +59,9 @@ apresentação ao vivo.
 - Cronograma em 5 fases (semanas 1 a 5+) e WBS em 5 módulos (A a E)
 - Backlog revisado: login (HU06/RF07) e imagens (HU09/RF11) adiados
 - Entregas incrementais, agrupadas por data no histórico do Git
-- Não usados formalmente: sprints de duração fixa, papéis definidos e cerimônias
-- Recomendação para uma evolução futura: definir papéis e sprints
+- Não usados formalmente: sprints de duração fixa e cerimônias
+- Recomendação para uma evolução futura: formalizar as cerimônias do Scrum e trabalhar em
+  sprints de duração fixa
 - Entregas: código-base enviado ao repositório em 27/09; fase final de estabilização, testes e
   documentação em 01/12 (ver `git log`); entrega em 04/12
 - Detalhes na [documentação técnica, seção 13](documentacao-tecnica.md)
