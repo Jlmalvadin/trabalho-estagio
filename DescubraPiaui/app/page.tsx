@@ -215,7 +215,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto text-center">
           <div className="mb-6">
             <h3 className="text-2xl font-bold mb-2">Descubra Piauí</h3>
-            <p className="text-gray-400">Desenvolvido com ❤️ por João Lucas para promover o turismo no Piauí</p>
+            <p className="text-gray-400">Desenvolvido com ❤️ pela Equipe Descubra Piauí para promover o turismo no Piauí</p>
           </div>
           <div className="flex justify-center gap-8 text-sm text-gray-400 mb-6">
             <span className="flex items-center gap-2">
@@ -232,7 +232,7 @@ export default function Home() {
             </span>
           </div>
           <div className="text-sm text-gray-500">
-            © {new Date().getFullYear()} Descubra Piauí · João Lucas. Todos os direitos reservados.
+            © {new Date().getFullYear()} Equipe Descubra Piauí. Todos os direitos reservados.
           </div>
         </div>
       </footer>
