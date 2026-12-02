@@ -4,7 +4,7 @@
 |---|---|
 | Data das execuções | 01/12/2026 |
 | Plano | [plano-de-testes.md](plano-de-testes.md) |
-| Versão testada | branch `backlog-ajustes` (código do commit `5b9216c`) |
+| Versão testada | `main` em 01/12/2026 (código após o intervalo global do Nominatim; os hashes mudaram na limpeza do histórico, use git log para localizá-lo) |
 | Ambiente | Windows 11, Node.js 24.16.0, Chrome, Next.js 16.4.6, Vitest 4.1.12 |
 
 ## Quem executou
@@ -15,8 +15,8 @@
 | CM-01 a CM-10 | Claude Code (assistente de IA), a pedido da equipe | Script no Chrome, em quadros com o tamanho indicado, com conferência visual em parte dos casos |
 | CM-11 a CM-14 | João Lucas Martins Silva Carvalho (01/12/2026) | Manual, no navegador, com o servidor local e `MODO_LOCAL=true` |
 
-CM-01 a CM-10 foram executados **antes** dos itens do branch `backlog-ajustes` (exclusão,
-cidade, endereço no popup e intervalo do Nominatim). O popup mudou desde então e é coberto
+CM-01 a CM-10 foram executados **antes** dos ajustes do backlog (exclusão, cidade, endereço no
+popup e intervalo do Nominatim). O popup mudou desde então e é coberto
 por CM-11. O celular foi **simulado**, não testado em aparelho real.
 
 ## 1. Resumo

@@ -339,7 +339,7 @@ sugerida.
 
 ## 12. Rastreabilidade backlog × implementação
 
-Estado verificado no código do branch `backlog-ajustes` em 01/12/2026. Os casos de teste
+Estado verificado no código do `main` em 01/12/2026. Os casos de teste
 (CA, CM) estão no [plano de testes](plano-de-testes.md).
 
 ### Histórias de usuário
