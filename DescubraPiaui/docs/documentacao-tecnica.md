@@ -434,15 +434,13 @@ As datas de início de cada semana não constam do repositório.
 
 ### Equipe e organização
 
-Integrantes:
+Integrantes e papéis:
 
-- João Lucas Martins Silva Carvalho
-- João Gabriel Silva Rabelo
-- Vitor Daniel Alves Mousinho
-- João Tiago Lima Carvalho
+- Product Owner: Vitor Daniel Alves Mousinho
+- Scrum Master: João Tiago Lima Carvalho
+- Desenvolvedores: João Lucas Martins Silva Carvalho e João Gabriel Silva Rabelo
 
-Não houve papéis formais (Product Owner, Scrum Master): todos colaboraram de forma horizontal.
-todos revisaram e ajustaram o trabalho.
+Todos os integrantes participaram de todas as etapas do projeto.
 
 A equipe fez reuniões de alinhamento e revisão, presenciais e online (Discord), durante o período do projeto; datas e quantidade não foram registradas.
 
@@ -456,7 +454,7 @@ A equipe fez reuniões de alinhamento e revisão, presenciais e online (Discord)
 | Reuniões de alinhamento e revisão | Sim | Presenciais e online (Discord) |
 | Entregas incrementais | Sim | Agrupadas por data a partir do `git log` (tabela abaixo) |
 | Sprints de duração fixa | Não formalmente | — |
-| Papéis definidos (Product Owner, Scrum Master) | Não formalmente | Colaboração horizontal |
+| Papéis definidos (Product Owner, Scrum Master) | Sim | Product Owner: Vitor Daniel Alves Mousinho; Scrum Master: João Tiago Lima Carvalho; desenvolvedores: João Lucas Martins Silva Carvalho e João Gabriel Silva Rabelo |
 | Cerimônias (planning, daily, review, retrospectiva) | Não formalmente | Substituídas pelas reuniões de alinhamento e revisão |
 
 ### Entregas por fase
@@ -478,13 +476,9 @@ commit a commit no histórico.
   que ficou para depois.
 - **Login adiado:** um item Must Have (HU06/RF07) ficou para depois. A equipe preferiu não
   publicar um admin sem autenticação verificada no servidor e adotou o `MODO_LOCAL` como
-  proteção. Com papéis definidos, essa renegociação de escopo teria um responsável explícito
-  e seria registrada no backlog no momento da decisão.
-- **Desenvolvimento concentrado:** a condução por um integrante deu agilidade e consistência ao
-  código. As revisões e ajustes dos demais ampliaram o conhecimento compartilhado; distribuir
-  também a implementação reduziria a dependência de uma só pessoa.
+  proteção.
 - **Processo sem sprints e cerimônias formais:** o acompanhamento foi feito pelas fases e pelas
   reuniões presenciais e online, e estas lições foram reunidas ao fim da Entrega 1.
 
-**Recomendação para uma evolução futura:** definir papéis (Product Owner, Scrum Master e
-desenvolvedores) e trabalhar em sprints de duração fixa, com planning, review e retrospectiva.
+**Recomendação para uma evolução futura:** formalizar as cerimônias do Scrum e trabalhar em
+sprints de duração fixa.
